@@ -6,7 +6,7 @@
 <title>Play RC Race Tycoon Free Online | BloomLabs</title>
 <meta name="description" content="Build, upgrade, and customize RC cars, then race rivals on tracks to become the ultimate RC racing champion!">
 <meta property="og:title" content="RC Race Tycoon | BloomLabs">
-<meta property="og:description" content="Build and upgrade your own fishing harbor in this pixel-art tycoon game.">
+<meta property="og:description" content="Build, upgrade, and customize RC cars, then race rivals on tracks to become the ultimate RC racing champion!">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/pages.css">
 </head>
@@ -34,7 +34,7 @@
     <div class="player-box" id="playerBox" data-path="/games/rc-race-tycoon/index.html">
       <iframe id="gameFrame" title="RC Race Tycoon" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
       <div class="start-screen" id="startScreen">
-        <div style="font-size:55px">🐟</div>
+        <div style="font-size:55px">🏎️</div>
         <h2 id="startTitle">Ready to play?</h2>
         <p>Your game won’t start until you press the button.</p>
         <button class="btn" id="startBtn">▶ Start Game</button>
