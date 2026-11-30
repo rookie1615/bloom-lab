@@ -37,12 +37,26 @@ const LABELS=[
 {n:"Neon Static Records",fans:300,adv:1500,likes:["Pop","Electronic","Indie"],promo:2,cut:.5},
 {n:"Midnight Vinyl",fans:1000,adv:5000,likes:["Rap","R&B","Soul","Jazz"],promo:2.5,cut:.5},
 {n:"Big Gold Music",fans:3000,adv:20000,likes:["Pop","Rock","Rap","Country"],promo:4,cut:.6}];
-const TIERS=[["Bedroom laptop",0,0],["Home studio",120,1.5],["Pro studio",500,3.5]];
+const TIERS=[["Bedroom laptop",0,0],["Home studio",400,1.5],["Pro studio",2000,3.5]];
 const MOODS=["Heartbreak","Party","Rebellion","Dreamy","Weird","Anthem","Rainy day"];
 const GENRES=["Pop","Rap","Rock","R&B","Country","Electronic","Lo-fi","Punk","Jazz","Soul","Indie"];
-const ARTISTS=[];[["Rap",["Dre Mosley","Kali Vex","Big Tambo"]],["Pop",["Juno Skye","Mila Rae","Starla Vance"]],["Rock",["Rusty Hale","The Burnouts","Axel Crowe"]],["R&B",["Nia Cole","Sade Monroe","Jericho Rae"]],["Country",["Wade Cole","Dolly Marsh","Hank Rivers"]],["Electronic",["Pixelgirl","Volt Kid","DJ Aurora"]],["Any",["Sam Parker","Lena Frost","Marcus Reed"]]].forEach(([g,ns])=>ns.forEach((n,i)=>ARTISTS.push({n,g,fame:[150,1500,8000][i],tier:["local act","rising act","star"][i]})));
-const pool=()=>{const p=ARTISTS.filter(a=>a.g===S.genre);return p.length?p:ARTISTS.filter(a=>a.g==="Any")};
-const V=[["Bar gig",100,150,8,40],["Club",600,600,14,250],["Theater",3000,2500,22,1500],["Arena",8000,12000,30,9000],["Stadium",15000,45000,45,40000]];
+const ARTISTS=[];[["Rap",["Dre Mosley","Kali Vex","Big Tambo","Kingpin Dray"]],["Pop",["Juno Skye","Mila Rae","Starla Vance","Aurora Vale"]],["Rock",["Rusty Hale","The Burnouts","Axel Crowe","Johnny Ironwood"]],["R&B",["Nia Cole","Sade Monroe","Jericho Rae","Marcus Velvet"]],["Country",["Wade Cole","Dolly Marsh","Hank Rivers","Buck Tennessee"]],["Electronic",["Pixelgirl","Volt Kid","DJ Aurora","Orion Wave"]],["Jazz",["Tito Brass","Ella Marlowe","Chet Valley","Dizzy Moreau"]],["Punk",["Nico Ashes","The Gutters","Riot Rae","Danny Static"]],["Soul",["Otis Lane","Mavis Gray","Delia Moon","Big Solomon"]],["Indie",["Pip Harlow","Moss and Co","Clover Finch","Wren Ashford"]],["Lo-fi",["Sleepy Nori","Cat Beats","Tape Ghost","Haze Maru"]]].forEach(([g,ns])=>ns.forEach((n,i)=>ARTISTS.push({n,g,fame:[150,1500,8000,30000][i],tier:["local act","rising act","star","legend"][i]})));
+const pool=()=>ARTISTS.filter(a=>a.g===S.genre);
+const V=[["Small gig",100,150,8,100],["Club",600,600,14,600],["Big hall",3000,2500,22,3500],["Arena",8000,12000,30,20000],["Stadium",15000,45000,45,80000]];
+const VN={Rap:["Street cypher","Underground club","Hip-hop festival","Arena","Stadium"],Pop:["Coffee shop","Club","Theater","Arena","Stadium"],Rock:["Dive bar","Rock club","Festival stage","Arena","Stadium"],"R&B":["Lounge","Soul club","Theater","Arena","Stadium"],Soul:["Lounge","Soul club","Concert hall","Arena","Stadium"],Country:["Honky-tonk","County fair","Country hall","Arena","Stadium"],Electronic:["Warehouse party","Nightclub","Festival tent","Mega-rave arena","Mainstage"],Jazz:["Piano bar","Jazz club","Concert hall","Opera house","Jazz festival"],Punk:["Basement show","Dive bar","Festival stage","Arena","Stadium"],Indie:["Coffee shop","Indie club","Small theater","Festival","Arena"],"Lo-fi":["Cafe corner","Listening bar","Small theater","Festival","Arena"]};
+const vn=i=>(VN[S.genre]||[])[i]||V[i][0];
+const UPG=[["mgr","Manager",1500,"fewer flops, +15% streams"],["merch","Merch store",800,"weekly income from fans"],["fanclub","Fan club",3000,"a few new fans every week"],["pr","Publicist",3000,"buzz fades slower"],["acct","Accountant",4000,"+10% streaming income"],["vinyl","Vinyl pressing",4500,"double album sales"],["social","Social media team",5000,"+1 buzz every week"],["bus","Tour bus",6000,"+25% concert income"],["gear","Better gear",2500,"+1.5 song quality"],["studio","Pro home studio",9000,"+1 song quality"],["prod","Star producer",15000,"+2 song quality"],["jet","Private jet",60000,"+40% concert crowds"],["mansion","Mansion",150000,"+5 buzz every week, pure flex"],["venue","Own a venue",75000,"$1,500 every week","inf"]];
+const BANDS={Jazz:["Saxophonist","Pianist","Double bassist","Drummer"],Rock:["Lead guitarist","Bassist","Drummer","Keyboardist"],Rap:["DJ","Hype man","Producer","Backup rapper"],Pop:["Backup dancer","Vocal coach","Keyboardist","Choreographer"],Country:["Fiddler","Steel guitarist","Banjo player","Drummer"],Electronic:["Visual artist","Synth player","Sound engineer","DJ"],"R&B":["Backup singer","Keyboardist","Bassist","Drummer"],Soul:["Horn player","Organist","Bassist","Backup singer"],Punk:["Guitarist","Bassist","Drummer","Roadie"],Indie:["Guitarist","Synth player","Drummer","Violinist"],"Lo-fi":["Beatmaker","Pianist","Sampler","Guitarist"]};
+const roles=()=>BANDS[S.genre]||["Guitarist","Bassist","Drummer","Keyboardist"];
+const bandLv=()=>Object.values(S.band).reduce((a,b)=>a+b,0);
+const NM=["mia_beats","DJ_Karl","xoxo_lena","tj99","sunnyday","bassfiend","noodle_queen","rick_r","soundcheck","vinylvic","kayla.k","oldschool_ray"];
+const CM={viral:["This is on my feed every five seconds","How is this not number one??","Sent this to my whole family"],good:["This one’s a banger","Replaying it all day","Instant favorite","The hook is stuck in my head"],mid:["Pretty good, honestly","Solid track","Liking this more than I expected"],low:["It’s okay I guess","Needs more work","Not feeling this one","The mix sounds off"],flop:["Did you even listen to this before posting?","Unfollowing","What happened to the old stuff?"]};
+function comments(it,n){const k=it.kind==="viral"?"viral":it.kind==="flop"?"flop":it.q>=7?"good":it.q>=4.5?"mid":"low",a=CM[k];for(let i=0;i<n;i++)S.feed.unshift({u:NM[Math.floor(Math.random()*NM.length)],t:a[Math.floor(Math.random()*a.length)],on:it.t,k});S.feed=S.feed.slice(0,30)}
+const mood=()=>{const f=S.feed.slice(0,10);if(!f.length)return "quiet";const v=f.reduce((x,c)=>x+({viral:2,good:1,mid:0,low:-1,flop:-2}[c.k]),0)/f.length;return v>.8?"loving you":v>0?"positive":v>-.8?"mixed":"unhappy"};
+const VFIT={"Live performance":["Rock","Punk","Country","Jazz"],"Animated":["Lo-fi","Indie","Electronic"],"Cinematic story":["Rap","R&B","Soul","Indie"],"Dance video":["Pop","Electronic","R&B"],"Viral stunt":[]};
+const VB=[["Low budget",500],["Mid budget",2500],["Big budget",10000]];
+const ACH=[["first","First release",100,()=>S.songs.length>=1],["ten","10 songs released",400,()=>S.songs.length>=10],["album","First album",300,()=>S.albums.length>=1],["viral","Go viral",500,()=>rels().some(x=>x.kind==="viral")],["flop","Survive a flop",50,()=>rels().some(x=>x.kind==="flop")],["f1k","1,000 fans",500,()=>S.fans>=1000],["f5k","5,000 fans",1500,()=>S.fans>=5000],["f20k","20,000 fans",5000,()=>S.fans>=20000],["deal","Sign a record deal",300,()=>!!S.signed],["gig","Play your first show",200,()=>S.gigs>=1],["gigs5","Play 5 shows",600,()=>S.gigs>=5],["collab","Land a collab",400,()=>S.songs.some(x=>x.feat)],["band","Hire a band member",300,()=>bandLv()>0],["vid","Shoot a music video",300,()=>rels().some(x=>x.video)],["rich","Hold $25,000",1000,()=>S.cash>=25000],["award","Win an award",800,()=>S.awards>=1],["skill","Reach skill 10",600,()=>S.skill>=10]];
+function checkAch(){ACH.forEach(a=>{if(!S.ach[a[0]]&&a[3]()){S.ach[a[0]]=1;S.cash+=a[2];say(`Achievement unlocked: ${a[1]}. +$${fmt(a[2])}`)}})}
 const E=[
 ["Dance challenge","A fan turns your old song into a dance trend.",0,["Join in",0,.15,10,0,.75],["Ignore it",0,0,0,0]],
 ["Hater drama","A big account roasts your last track.",0,["Clap back",0,.06,10,0,.5],["Ignore it",0,-.02,0,0]],
@@ -77,20 +91,23 @@ const fmt=n=>Math.round(n).toLocaleString();
 const sg=n=>(n<0?"−":"+")+fmt(Math.abs(n));
 const stars=q=>{const n=Math.max(1,Math.min(5,Math.round(q/2)));return "★".repeat(n)+"☆".repeat(5-n)};
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%100003;return h};
-const hues=t=>{const h=hash(t);return[h%360,(h*7+90)%360]};
+const SH=["Auto","Circle","Square","Triangle","Stripes"],PAL=[["Auto"],["Sunset",15,335],["Ocean",205,260],["Neon",300,150],["Forest",135,85],["Mono",0,0]];
+const hues=(t,cv)=>{const h=hash(t);return cv&&cv.pal?[PAL[cv.pal][1],PAL[cv.pal][2]]:[h%360,(h*7+90)%360]};
+const rels=()=>[...S.songs,...S.albums];
 const K=()=>1+Math.sqrt(S.fans)/4;
-function cov(t,z){const h=hash(t),[a,b]=hues(t),n=h%3,f=`hsl(${b},85%,62%)`;
-const sh=n==0?`<circle cx="70" cy="58" r="${28+h%22}" fill="${f}"/>`:n==1?`<rect x="${25+h%30}" y="18" width="62" height="86" fill="${f}" transform="rotate(${h%50-25} 70 60)"/>`:`<polygon points="70,12 128,108 12,108" fill="${f}"/>`;
-return `<svg class="cv" viewBox="0 0 140 140" width="${z}" height="${z}" role="img" aria-label="Cover art for ${esc(t)}"><defs><linearGradient id="g${h}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${a},70%,35%)"/><stop offset="1" stop-color="hsl(${b},70%,20%)"/></linearGradient></defs><rect width="140" height="140" fill="url(#g${h})"/>${sh}<rect y="112" width="140" height="28" fill="rgba(0,0,0,.55)"/><text x="8" y="130" fill="#fff" font-size="12" font-family="Archivo Black,Impact,sans-serif">${esc(t.slice(0,16))}</text></svg>`}
+function cov(t,z,cv){const h=hash(t),[a,b]=hues(t,cv),n=cv&&cv.sh?cv.sh-1:h%4,mono=cv&&cv.pal===5,f=`hsl(${b},${mono?0:85}%,62%)`,id="g"+h+(cv?cv.sh+"_"+cv.pal:"");
+const sh=n==0?`<circle cx="70" cy="58" r="${28+h%22}" fill="${f}"/>`:n==1?`<rect x="${25+h%30}" y="18" width="62" height="86" fill="${f}" transform="rotate(${h%50-25} 70 60)"/>`:n==2?`<polygon points="70,12 128,108 12,108" fill="${f}"/>`:`<rect y="22" width="140" height="14" fill="${f}"/><rect y="50" width="140" height="14" fill="${f}"/><rect y="78" width="140" height="14" fill="${f}"/>`;
+return `<svg class="cv" viewBox="0 0 140 140" width="${z}" height="${z}" role="img" aria-label="Cover art for ${esc(t)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${a},${mono?0:70}%,35%)"/><stop offset="1" stop-color="hsl(${b},${mono?0:70}%,20%)"/></linearGradient></defs><rect width="140" height="140" fill="url(#${id})"/>${sh}<rect y="112" width="140" height="28" fill="rgba(0,0,0,.55)"/><text x="8" y="130" fill="#fff" font-size="12" font-family="Archivo Black,Impact,sans-serif">${esc(t.slice(0,16))}</text></svg>`}
 function say(t){S.log.unshift(t);S.log=S.log.slice(0,14);S.fresh.push(t)}
 
 function start(){
 app.innerHTML=`<h1>Signed</h1><p class="mute">Start in your bedroom. Write songs, drop albums, play shows, get signed.</p>
 <div class="card"><label for="an">Artist name</label><input id="an" maxlength="30" placeholder="Anything you want">
 <label for="gn">Your genre</label><select id="gn">${GENRES.map(g=>`<option>${g}`).join("")}</select>
+<label for="md">Mode</label><select id="md"><option value="classic">Classic: reach ${fmt(WIN)} fans</option><option value="speed">Speedrun: reach ${fmt(WIN)} fans as fast as you can</option><option value="inf">Infinite: no goal, extra business options</option></select>
 <button id="go">Start my career</button></div>`;
 $("go").onclick=()=>{
-S={name:$("an").value.trim()||"Unknown Artist",genre:$("gn").value,week:1,cash:200,fans:0,skill:1,hype:0,songs:[],albums:[],label:null,offer:null,declined:[],log:[],since:0,over:false,ups:{},seen:[],ev:null,rel:null,bg:null,fresh:[],tab:"create"};
+S={name:$("an").value.trim()||"Unknown Artist",genre:$("gn").value,mode:$("md").value,week:1,cash:200,fans:0,skill:1,hype:0,songs:[],albums:[],label:null,offer:null,declined:[],log:[],since:0,over:0,ups:{},seen:[],ev:null,rel:null,bg:null,fresh:[],tab:"create",roster:0,feed:[],band:{},ach:{},gigs:0,awards:0,signed:0,rw:0};
 document.body.style.backgroundImage="none";
 say("Week 1. You’ve got a laptop, $200 and a dream.");draw()}}
 
@@ -98,23 +115,26 @@ function fit(l){return l.likes.some(g=>g===S.genre)}
 function tick(){
 S.week++;let plays=0;
 [...S.songs,...S.albums].forEach(s=>{s.age++;const p=Math.round(s.q*(S.fans+25)*.25/(1+s.age*.25)*(S.label?S.label.promo:1)*(1+S.hype/50)*(s.mult||1)*(S.ups.mgr?1.15:1));s.plays+=p;plays+=p});
-const earn=plays*.012*(S.label?1-S.label.cut:1)+(S.ups.merch?S.fans*.015:0);S.cash+=earn;
-const gain=Math.round(plays*.08);S.fans+=gain;S.hype=Math.max(0,S.hype-3);S.since++;
+const earn=plays*.012*(S.label?1-S.label.cut:1)*(S.ups.acct?1.1:1)+(S.ups.merch?S.fans*.015:0)+S.roster*(150+S.fans*.01)+(S.ups.venue?1500:0);S.cash+=earn;const sal=bandLv()*120;if(sal){if(S.cash>=sal)S.cash-=sal;else{const rs=Object.keys(S.band),q=rs[Math.floor(Math.random()*rs.length)];delete S.band[q];say(`You couldn’t pay your band. Your ${q.toLowerCase()} quit.`)}}
+const gain=Math.round(plays*.08/(1+S.fans/2000))+(S.ups.fanclub?Math.round(S.fans*.004):0);S.fans+=gain;S.hype=Math.max(0,S.hype-(S.ups.pr?1:3)+(S.ups.social?1:0)+(S.ups.mansion?5:0));S.since++;
 if(S.since>10&&S.fans>0)S.fans=Math.round(S.fans*.985);
 if(plays)say(`Week ${S.week}: ${fmt(plays)} streams, +${fmt(gain)} fans, +$${fmt(earn)}.`);else say(`Week ${S.week}: quiet. Nobody’s listening yet.`);
 if(S.label&&S.since>8){say(`${S.label.n} dropped you for going 8 weeks without a release.`);S.label=null}
+else if(S.label&&S.week>=S.label.end){say(`Your contract with ${S.label.n} ended. You’re a free agent.`);S.label=null}
 if(!S.label&&!S.offer){const l=LABELS.find(l=>!S.declined.includes(l.n)&&S.fans>=l.fans*(fit(l)?1:1.6));
- if(l&&Math.random()<.6){S.offer=l;say(`${l.n} wants to talk.`)}}
+ if(l&&Math.random()<.6){S.offer={...l,len:52,neg:0};say(`${l.n} wants to talk.`)}}
 if(!S.ev&&S.week>3&&Math.random()<.13){const ok=()=>E.map((e,i)=>i).filter(i=>E[i][2]<=S.fans);let el=ok().filter(i=>!S.seen.includes(i));if(!el.length){S.seen=[];el=ok()}
  if(el.length){const i=el[Math.floor(Math.random()*el.length)];S.seen.push(i);S.ev=E[i]}}
-if(S.fans>=WIN)S.over=true}
+if(S.week%52===0&&S.fans>=1500){const b=Math.max(0,...S.songs.concat(S.albums).map(x=>x.q));if(Math.random()<b/12){const m=Math.round(b*600);S.cash+=m;S.awards++;S.fans=Math.round(S.fans*1.1);S.hype+=15;say(`You won Artist of the Year! +$${fmt(m)}, +10% fans.`)}else say("You were nominated for Artist of the Year but didn’t win.")}
+if(S.fans>30&&Math.random()<.4){const rs=rels();if(rs.length)comments(rs[Math.floor(Math.random()*rs.length)],1)}
+checkAch();if(S.mode!=="inf"&&S.fans>=WIN)S.over=1}
 
 const R={viral:["Overnight sensation. Everyone is sharing it.","The internet cannot stop playing this.","A star is born, or a fluke. Either way it’s everywhere."],flop:["A baffling misfire.","Even the fans seem confused.","Listeners are asking for their time back."],low:["Sounds rushed and thin.","Not ready yet, but there’s a spark.","Forgettable, though not awful."],mid:["Catchy and well made.","A strong step forward.","Playlist-worthy, with a few rough edges."],high:["A confident, polished record.","Instant classic energy.","Critics can’t stop praising it."]};
 const rv=it=>{const a=R[it.kind||(it.q>=8?"high":it.q>=5?"mid":"low")];return a[Math.floor(Math.random()*a.length)]};
-function relCard(it,type,f0,c0){it.rev=rv(it);const df=S.fans-f0,dc=Math.round(S.cash-c0);
+function relCard(it,type,f0,c0){it.rev=rv(it);comments(it,3);const df=S.fans-f0,dc=Math.round(S.cash-c0);
 const v=it.kind==="viral"?"It went viral!":it.kind==="flop"?"It flopped.":it.q>=8?"Critics loved it.":it.q>=5?"Solid reception.":"Mixed reviews.";
-S.rel={cov:cov(it.t,150),h:esc(it.t)+(it.feat?" ft. "+esc(it.feat):""),lines:[`${type}, ${stars(it.q)}`,`<b>${v}</b>`,`<i>“${it.rev}” (Static Weekly)</i>`,`Quality ${it.q}`,`First-week streams: ${fmt(it.plays)}`,`Fans: ${sg(df)}`,`Cash: ${dc<0?"−":"+"}$${fmt(Math.abs(dc))}`]};
-S.bg=hues(it.t)}
+S.rel={cov:cov(it.t,150,it.cv),h:esc(it.t)+(it.feat?" ft. "+esc(it.feat):""),lines:[`${type}, ${stars(it.q)}`,`<b>${v}</b>`,`<i>“${it.rev}” (Static Weekly)</i>`,`Quality ${it.q}`,`First-week streams: ${fmt(it.plays)}`,`Fans: ${sg(df)}`,`Cash: ${dc<0?"−":"+"}$${fmt(Math.abs(dc))}`]};
+S.bg=hues(it.t,it.cv)}
 
 function write(collab){S.fresh=[];
 const t=$("st").value.trim();if(!t){$("st").focus();return}
@@ -122,13 +142,13 @@ const tier=TIERS[$("ti").value],mood=$("mo").value;
 if(S.cash<tier[1])return;
 let a=null;
 if(collab){a=ARTISTS.find(x=>x.n===$("co").value);
- const r=S.fans/a.fame,ch=Math.min(.9,r<.3?.02:.2+r*.4+(S.label?0.15:0)),fee=Math.round(a.fame*.2+50);
+ const r=S.fans/a.fame,ch=Math.min(.9,r<.3?.02:.2+r*.4+(S.label?0.15:0)),fee=Math.round(a.fame*.35+100);
  if(Math.random()>ch){say(`${a.n}’s team passed: “who is this?” You wait a week for nothing.`);tick();draw();return}
  if(S.cash<tier[1]+fee){say(`${a.n} said yes, but you can’t cover the $${fmt(fee)} fee.`);draw();return}
  S.cash-=fee}
 S.cash-=tier[1];
-const q=Math.max(1,Math.round((S.skill*1.2+tier[2]+(S.ups.gear?1.5:0)+Math.random()*4+(a?Math.min(6,2+a.fame/1500):0))*10)/10);
-const s={t,mood,q,plays:0,age:0,mult:a?1.5:1,feat:a?a.n:""};
+const q=Math.max(1,Math.round((S.skill*1.2+tier[2]+(S.ups.gear?1.5:0)+(S.ups.studio?1:0)+(S.ups.prod?2:0)+bandLv()*.25+Math.random()*4+(a?Math.min(6,2+a.fame/1500):0))*10)/10);
+const s={t,mood,q,plays:0,age:0,mult:a?1.5:1,feat:a?a.n:"",cv:{sh:+$("cs").value,pal:+$("cp").value}};
 const f0=S.fans,c0=S.cash;
 if(Math.random()<.05+q*.01+S.hype*.002+(a?0.05:0)){s.kind="viral";s.mult*=6;S.fans+=Math.round((S.fans+50)*.4)}
 else if(Math.random()<(q<4?.5:.06)*(S.ups.mgr?.5:1)){s.kind="flop";s.mult=.2;S.fans-=Math.min(S.fans,Math.round(S.fans*(.08+Math.random()*.1)))}
@@ -136,37 +156,52 @@ S.songs.push(s);S.since=0;tick();relCard(s,"Single",f0,c0);draw()}
 
 function album(){S.fresh=[];
 const t=$("al").value.trim(),av=S.songs.filter(s=>!s.alb);
-if(!t){$("al").focus();return}if(av.length<4||S.cash<200)return;
-S.cash-=200;const use=av.sort((a,b)=>b.q-a.q).slice(0,10);use.forEach(s=>s.alb=1);
+if(!t){$("al").focus();return}if(av.length<4||S.cash<1000)return;
+S.cash-=1000;const use=av.sort((a,b)=>b.q-a.q).slice(0,10);use.forEach(s=>s.alb=1);
 const q=Math.round((use.reduce((x,s)=>x+s.q,0)/use.length+S.skill*.3+1)*10)/10;
-const al={t,q,plays:0,age:0,mult:2.5};const f0=S.fans,c0=S.cash;
+const al={t,q,plays:0,age:0,mult:2.5,cv:{sh:+$("cs").value,pal:+$("cp").value}};const f0=S.fans,c0=S.cash;
 if(Math.random()<.05+q*.012+S.hype*.002){al.kind="viral";al.mult=8;S.fans+=Math.round((S.fans+50)*.3)}
 else if(Math.random()<(q<4?.5:.05)*(S.ups.mgr?.5:1)){al.kind="flop";al.mult=.3;S.fans-=Math.round(S.fans*.12)}
-S.cash+=Math.round(q*(S.fans+30)*.06);S.albums.push(al);S.since=0;tick();
+S.cash+=Math.round(q*(S.fans+30)*.06*(S.ups.vinyl?2:1));S.albums.push(al);S.since=0;tick();
 relCard(al,`Album, ${use.length} tracks`,f0,c0);S.rel.lines.splice(2,0,`Critic score: ${Math.max(10,Math.min(99,Math.round(q*10)))}/100`);draw()}
 
-function gig(i){S.fresh=[];const v=V[i];if(S.fans<v[1]||S.cash<v[4])return;S.cash-=v[4];
-const att=Math.round(Math.min(v[2],S.fans*(.1+Math.random()*.25)*(1+S.hype/80)));
-const sk=S.skill*1.3+Math.random()*6+S.hype/10,need=i*3+3,gf=sk>need+3?.12:sk<need-1?-.1:.03;
-const rev=Math.round(att*v[3]),df=Math.round(S.fans*gf);S.cash+=rev;S.fans=Math.max(0,S.fans+df);S.hype+=gf>.1?10:0;
+function gig(i){S.fresh=[];const v=V[i];if(S.fans<v[1]||S.cash<v[4])return;S.cash-=v[4];S.gigs++;
+const att=Math.round(Math.min(v[2],S.fans*(.1+Math.random()*.25)*(1+S.hype/80)*(S.ups.jet?1.4:1)));
+const sk=S.skill*1.3+Math.random()*6+S.hype/10+bandLv()*.3,need=i*3+3,gf=sk>need+3?.12:sk<need-1?-.1:.03;
+const rev=Math.round(att*v[3]*(S.ups.bus?1.25:1)),df=Math.round(S.fans*gf);S.cash+=rev;S.fans=Math.max(0,S.fans+df);S.hype+=gf>.1?10:0;
 const verdict=gf>.1?"A legendary night. People will talk about it.":gf<0?"Rough show. Sound problems and a flat crowd.":"A solid show. The crowd had fun.";
-S.rel={cov:"",h:v[0],lines:[`<b>${verdict}</b>`,`Attendance: ${fmt(att)} of ${fmt(v[2])}`,`Ticket sales: $${fmt(rev)} (costs $${fmt(v[4])})`,`Fans: ${sg(df)}`]};
-say(`You played the ${v[0].toLowerCase()}.`);tick();draw()}
+S.rel={cov:"",h:vn(i),lines:[`<b>${verdict}</b>`,`Attendance: ${fmt(att)} of ${fmt(v[2])}`,`Ticket sales: $${fmt(rev)} (costs $${fmt(v[4])})`,`Fans: ${sg(df)}`]};
+say(`You played ${vn(i)}.`);tick();draw()}
 
 function act(a){
 let w=true;S.fresh=[];
 if(a==="prac"){S.skill++;say("You practiced all week. Skill goes up.")}
-else if(a==="promo"&&S.cash>=60){S.cash-=60;S.hype+=15;say("Posters and ads are up. Buzz is rising.")}
-else if(a==="vid"&&S.cash>=350){S.cash-=350;S.hype+=30;say("Your music video dropped. Big buzz.")}
+else if(a==="promo"&&S.cash>=250){S.cash-=250;S.hype+=15;say("Posters and ads are up. Buzz is rising.")}
+else if(a==="vid"&&S.cash>=1500){S.cash-=1500;S.hype+=30;say("Your music video dropped. Big buzz.")}
 else if(a==="live"){const g=Math.max(3,Math.round(S.fans*.03*(1+Math.random())));S.fans+=g;S.hype+=3;say(`You went live for fans. +${fmt(g)} fans.`)}
 else if(a==="busk"){const g=Math.round(3+Math.random()*10),m=Math.round(10+Math.random()*30);S.fans+=g;S.cash+=m;say(`Busking: +${g} fans, +$${m} in tips.`)}
-else if(a==="mgr"&&S.cash>=400){S.cash-=400;S.ups.mgr=1;say("You hired a manager. Fewer flops, more streams.");w=false}
-else if(a==="merch"&&S.cash>=250){S.cash-=250;S.ups.merch=1;say("Your merch store is open. Passive income every week.");w=false}
-else if(a==="gear"&&S.cash>=600){S.cash-=600;S.ups.gear=1;say("New gear. Every song sounds better.");w=false}
-else if(a==="yes"){const l=S.offer;S.label=l;S.cash+=l.adv;S.offer=null;S.since=0;say(`Signed with ${l.n}! $${fmt(l.adv)} advance. They take ${l.cut*100}% of earnings.`);w=false}
+else if(a==="yes"){const l=S.offer;S.label={...l,end:S.week+l.len};S.signed=1;S.cash+=l.adv;S.offer=null;S.since=0;say(`Signed with ${l.n}! $${fmt(l.adv)} advance, ${l.len} weeks. They take ${Math.round(l.cut*100)}% of earnings.`);w=false}
 else if(a==="no"){S.declined.push(S.offer.n);say(`You turned down ${S.offer.n}.`);S.offer=null;w=false}
-else if(a==="rename"){const g=$("ng").value;if(g!==S.genre){S.genre=g;S.fans=Math.round(S.fans*.8);say(`You switched to ${g}. Some old fans didn’t follow (−20%).`)}w=false}
+else if(a==="rename"){const g=$("ng").value;if(g!==S.genre){S.genre=g;S.band={};S.fans=Math.round(S.fans*.8);say(`You switched to ${g}. Some old fans didn’t follow (−20%).`)}w=false}
 else if(a==="wait"){say("You laid low for a week and let your music stream.")}
+else if(UPG.some(u=>u[0]===a)){const u=UPG.find(x=>x[0]===a);if(S.cash>=u[2]&&!S.ups[a]){S.cash-=u[2];S.ups[a]=1;say(`You bought: ${u[1]}.`)}w=false}
+else if(a==="bghost"){const m=Math.round(S.skill*180*(1+Math.random()));S.cash+=m;say(`You ghostwrote a hit for another artist: +$${fmt(m)}.`)}
+else if(a==="blesson"){const m=Math.round(S.skill*70);S.cash+=m;say(`You taught lessons: +$${fmt(m)}.`)}
+else if(a==="bsync"&&S.cash>=500){S.cash-=500;if(Math.random()<.45){const m=Math.round(3000*(1+S.fans/3000));S.cash+=m;say(`Your sync pitch landed a TV placement: +$${fmt(m)}.`)}else say("Your sync pitch got no reply. −$500.")}
+else if(a==="bchar"&&S.cash>=2000){S.cash-=2000;const g=Math.round((S.fans+30)*.05);S.fans+=g;S.hype+=15;say(`Charity single: +${fmt(g)} fans, +15 buzz.`)}
+else if(a==="bsign"&&S.cash>=5000&&S.fans>=2000&&S.roster<8){S.cash-=5000;S.roster++;say("You signed a new artist to your own label. They earn you money every week.")}
+else if(a==="bfest"&&S.cash>=40000&&S.fans>=8000){S.cash-=40000;const m=Math.round(40000*(.5+Math.random()*2.2)),g=Math.round(S.fans*.1);S.cash+=m;S.fans+=g;S.hype+=12;say(`Your festival drew crowds: +$${fmt(m)} revenue, +${fmt(g)} fans.`)}
+else if(a==="nadv"||a==="ncut"){const o=S.offer;o.neg=(o.neg||0)+1;const ch=Math.min(.8,.25+(fit(o)?.2:0)+S.fans/o.fans*.08-(o.neg-1)*.15);
+ if(Math.random()<ch){if(a==="nadv"){o.adv=Math.round(o.adv*1.5);say(`${o.n} agreed to a bigger advance: $${fmt(o.adv)}.`)}else{o.cut=Math.max(.1,Math.round((o.cut-.1)*100)/100);say(`${o.n} agreed to a lower cut: ${Math.round(o.cut*100)}%.`)}}
+ else if(Math.random()<.4){S.declined.push(o.n);S.offer=null;say(`${o.n} pulled the offer after you pushed too hard.`)}else say(`${o.n} refused to budge.`);w=false}
+else if(a==="buyout"){if(S.label){const b=Math.round(S.label.adv*.5+2000);if(S.cash>=b){S.cash-=b;S.declined.push(S.label.n);say(`You bought out your contract with ${S.label.n}.`);S.label=null}}w=false}
+else if(a==="reply"){if(S.rw!==S.week){S.rw=S.week;const g=Math.max(2,Math.round(S.fans*.02));S.fans+=g;S.hype+=2;say(`You replied to fans: +${fmt(g)} fans, +2 buzz.`)}w=false}
+else if(a.startsWith("hire")){const r=roles()[+a.slice(4)],c=1500*(1+Object.keys(S.band).length);if(r&&!S.band[r]&&S.cash>=c){S.cash-=c;S.band[r]=1;say(`You hired a ${r.toLowerCase()}.`)}w=false}
+else if(a.startsWith("trn")){const r=roles()[+a.slice(3)],l=S.band[r];if(l&&l<5&&S.cash>=l*1000){S.cash-=l*1000;S.band[r]=l+1;say(`Your ${r.toLowerCase()} is now level ${l+1}.`)}w=false}
+else if(a==="vidgo"){const it=rels()[+$("vr").value];if(!it||it.video){say("Pick a release that has no video yet.")}else{const sty=$("vs").value,b=+$("vb").value,cost=VB[b][1];if(S.cash<cost){say("Not enough cash for that budget.")}else{S.cash-=cost;
+ const risk=sty==="Viral stunt",p=Math.min(.9,.45+S.skill*.02+b*.12+(VFIT[sty].includes(S.genre)?.15:0)-(risk?.1:0));it.video=sty;
+ if(Math.random()<p){const big=risk&&Math.random()<.5?2:1,g=Math.round((S.fans+30)*(.03+b*.03)*big);S.hype+=(10+b*12)*big;S.fans+=g;it.mult=(it.mult||1)*(1.3+b*.3)*big;it.age=Math.max(0,it.age-3);say(`The ${sty.toLowerCase()} for “${esc(it.t)}” was a hit: +${fmt(g)} fans.`)}
+ else{S.hype+=2;S.fans=Math.round(S.fans*.98);say(`The ${sty.toLowerCase()} for “${esc(it.t)}” fell flat. −2% fans.`)}}}}
 else if(a==="ok"){S.rel=null;w=false}
 else if(a[0]==="g"){gig(+a[1]);return}
 else if(a[0]==="e"){const e=S.ev,o=e[3+ +a[1]],p=o[5]===undefined?1:o[5],g=Math.random()<p?1:-1;
@@ -177,37 +212,49 @@ else if(a[0]==="e"){const e=S.ev,o=e[3+ +a[1]],p=o[5]===undefined?1:o[5],g=Math.
 if(w)tick();draw()}
 
 function draw(){
-if(S.over){const top=[...S.songs,...S.albums].sort((a,b)=>b.plays-a.plays)[0];
-app.innerHTML=`<h1>You made it.</h1><div class="card"><p>${esc(S.name)} hit ${fmt(S.fans)} fans in ${S.week} weeks, making ${esc(S.genre)}.</p><p>Biggest release: <b>${top?esc(top.t):"none"}</b>. ${S.songs.length} singles, ${S.albums.length} albums.</p><button id="ag">Play again</button></div>`;$("ag").onclick=start;return}
-const o=S.offer,e=S.ev,r=S.rel,av=S.songs.filter(s=>!s.alb).length,T=S.tab,all=[...S.songs,...S.albums];
+if(S.over){const top=[...S.songs,...S.albums].sort((a,b)=>b.plays-a.plays)[0];let best="";
+if(S.over===1&&S.mode==="speed"){try{const b=+localStorage.getItem("signedBest")||999;if(S.week<b)localStorage.setItem("signedBest",S.week);best=`Best time: ${Math.min(b,S.week)} weeks`}catch(e){}}
+app.innerHTML=`<h1>${S.over===1?"You made it.":"Time’s up."}</h1><div class="card"><p>${esc(S.name)} reached ${fmt(S.fans)} fans in ${S.week} weeks, making ${esc(S.genre)}.</p><p>Biggest release: <b>${top?esc(top.t):"none"}</b>. ${S.songs.length} singles, ${S.albums.length} albums.</p><p class="mute">${best}</p><button id="ag">Play again</button></div>`;$("ag").onclick=start;return}
+const o=S.offer,e=S.ev,r=S.rel,av=S.songs.filter(s=>!s.alb).length,T=S.tab,all=[...S.songs,...S.albums],inf=S.mode==="inf";
+const buy=S.label?Math.round(S.label.adv*.5+2000):0;
 document.body.style.backgroundImage=S.bg?`linear-gradient(160deg,hsla(${S.bg[0]},70%,50%,.3),hsla(${S.bg[1]},70%,40%,.2))`:"none";
-const up=(k,n,c,d)=>`<div class="song"><span>${n} <span class="mute">${d}</span></span>${S.ups[k]?`<span class="mute">Owned</span>`:`<button class="alt" data-a="${k}" ${S.cash<c?"disabled":""}>$${fmt(c)}</button>`}</div>`;
-const ent=(s,k)=>`<div class="song"><span class="row">${cov(s.t,56)}<span>${esc(s.t)}${s.feat?" ft. "+esc(s.feat):""}<br><span class="mute">${k}, ${stars(s.q)}${s.mood?", "+s.mood:""}${s.kind?", "+(s.kind==="viral"?"Viral":"Flop"):""}</span>${s.rev?`<br><i class="mute">“${s.rev}”</i>`:""}</span></span><span class="mute">${fmt(s.plays)} streams</span></div>`;
+const up=u=>`<div class="song"><span>${u[1]} <span class="mute">${u[3]}</span></span>${S.ups[u[0]]?`<span class="mute">Owned</span>`:`<button class="alt" data-a="${u[0]}" ${S.cash<u[2]?"disabled":""}>$${fmt(u[2])}</button>`}</div>`;
+const bz=(a,n,d,c,ok)=>`<div class="song"><span>${n} <span class="mute">${d}</span></span><button class="alt" data-a="${a}" ${(c&&S.cash<c)||ok===false?"disabled":""}>${c?"$"+fmt(c):"Do it"}</button></div>`;
+const ent=(s,k)=>`<div class="song"><span class="row">${cov(s.t,56,s.cv)}<span>${esc(s.t)}${s.feat?" ft. "+esc(s.feat):""}<br><span class="mute">${k}, ${stars(s.q)}${s.mood?", "+s.mood:""}${s.kind?", "+(s.kind==="viral"?"Viral":"Flop"):""}</span>${s.rev?`<br><i class="mute">“${s.rev}”</i>`:""}</span></span><span class="mute">${fmt(s.plays)} streams</span></div>`;
 const P={
 create:`<div class="card"><h2>Write a song</h2>
 <label for="st">Song title</label><input id="st" maxlength="40" placeholder="Name it anything">
 <label for="mo">Vibe</label><select id="mo">${MOODS.map(m=>`<option>${m}`).join("")}</select>
-<label for="ti">Where do you record?</label><select id="ti">${TIERS.map((t,i)=>`<option value="${i}" ${S.cash<t[1]?"disabled":""}>${t[0]} ($${t[1]})`).join("")}</select>
+<label for="ti">Where do you record?</label><select id="ti">${TIERS.map((t,i)=>`<option value="${i}" ${S.cash<t[1]?"disabled":""}>${t[0]} ($${fmt(t[1])})`).join("")}</select>
 <button id="wr">Record and release</button>
 <label for="co">Or ask someone to feature</label><select id="co">${pool().map(a=>`<option value="${a.n}">${a.n} (${a.tier})`).join("")}</select>
 <p class="mute">Bigger names cost more and only say yes if you’re known. A feature boosts quality and streams.</p><button class="alt" id="cb">Ask for a feature</button></div>
-<div class="card"><h2>Album</h2><p class="mute">Bundles your best unreleased singles (${av} ready, need 4). Costs $200 to master and design.</p>
-<label for="al">Album title</label><input id="al" maxlength="40" placeholder="Name your album"><button id="ab" ${av<4||S.cash<200?"disabled":""}>Release album</button></div>`,
+<div class="card"><h2>Album</h2><p class="mute">Bundles your best unreleased singles (${av} ready, need 4). Costs $1,000 to master and design.</p>
+<label for="al">Album title</label><input id="al" maxlength="40" placeholder="Name your album"><button id="ab" ${av<4||S.cash<1000?"disabled":""}>Release album</button></div>
+<div class="card"><h2>Cover studio</h2><div class="row"><div id="cvp"></div><div style="flex:1"><label for="cs">Shape</label><select id="cs">${SH.map((x,i)=>`<option value="${i}">${x}`).join("")}</select><label for="cp">Palette</label><select id="cp">${PAL.map((x,i)=>`<option value="${i}">${x[0]}`).join("")}</select></div></div><p class="mute">Applies to the next single or album you release. Type a title above to preview it.</p></div>`,
 music:`<div class="card"><h2>Your music</h2><p class="mute">${fmt(all.reduce((x,s)=>x+s.plays,0))} total streams, ${S.albums.length} albums, ${S.songs.length} singles</p></div>${all.length?`<div class="card"><h2>Albums</h2>${S.albums.length?[...S.albums].reverse().map(s=>ent(s,"Album")).join(""):`<p class="mute">No albums yet. Make one in the Create tab.</p>`}</div><div class="card"><h2>Singles</h2>${S.songs.length?[...S.songs].reverse().map(s=>ent(s,"Single")).join(""):`<p class="mute">No singles yet.</p>`}</div>`:`<div class="card"><p>Nothing released yet. Head to the Create tab.</p></div>`}`,
-shows:`<div class="card"><h2>Concerts</h2><p class="mute">Bigger venues unlock as your fanbase grows. Each show takes a week.</p>${V.map((v,i)=>`<div class="song"><span>${v[0]} <span class="mute">${fmt(v[2])} seats, $${v[3]} tickets</span></span>${S.fans<v[1]?`<span class="mute">Need ${fmt(v[1])} fans</span>`:`<button class="alt" data-a="g${i}" ${S.cash<v[4]?"disabled":""}>Book ($${fmt(v[4])})</button>`}</div>`).join("")}</div>`,
-career:`<div class="card"><h2>Build your career</h2><p class="mute">Each of these takes a week.</p><button class="alt" data-a="prac">Practice (+1 skill)</button><button class="alt" data-a="promo" ${S.cash<60?"disabled":""}>Promote ($60)</button><button class="alt" data-a="vid" ${S.cash<350?"disabled":""}>Music video ($350)</button><button class="alt" data-a="live">Livestream</button>${S.fans<300?`<button class="alt" data-a="busk">Busk on the street</button>`:""}<button class="alt" data-a="wait">Wait a week</button>
+shows:`<div class="card"><h2>Concerts</h2><p class="mute">Venues match your genre and unlock as your fanbase grows. Each show takes a week.</p>${V.map((v,i)=>`<div class="song"><span>${vn(i)} <span class="mute">${fmt(v[2])} capacity, $${v[3]} tickets</span></span>${S.fans<v[1]?`<span class="mute">Need ${fmt(v[1])} fans</span>`:`<button class="alt" data-a="g${i}" ${S.cash<v[4]?"disabled":""}>Book ($${fmt(v[4])})</button>`}</div>`).join("")}</div>`,
+career:`<div class="card"><h2>Build your career</h2><p class="mute">Each of these takes a week.</p><button class="alt" data-a="prac">Practice (+1 skill)</button><button class="alt" data-a="promo" ${S.cash<250?"disabled":""}>Promote ($250)</button><button class="alt" data-a="live">Livestream</button>${S.fans<300?`<button class="alt" data-a="busk">Busk on the street</button>`:""}<button class="alt" data-a="wait">Wait a week</button>
 <div class="row"><select id="ng" style="width:auto">${GENRES.map(g=>`<option ${g===S.genre?"selected":""}>${g}`).join("")}</select><button class="alt" data-a="rename">Switch genre</button></div></div>
-<div class="card"><h2>Upgrades</h2>${up("mgr","Manager",400,"fewer flops, more streams")}${up("merch","Merch store",250,"weekly income from fans")}${up("gear","Better gear",600,"higher song quality")}</div>`,
+<div class="card"><h2>Upgrades</h2>${UPG.filter(u=>!u[4]||inf).map(up).join("")}</div>
+${S.label?`<div class="card"><h2>Record contract</h2><p>${S.label.n} takes ${Math.round(S.label.cut*100)}% and boosts your reach ×${S.label.promo}. ${Math.max(0,S.label.end-S.week)} weeks left.</p><button class="alt" data-a="buyout" ${S.cash<buy?"disabled":""}>Buy out contract ($${fmt(buy)})</button></div>`:""}
+<div class="card"><h2>Video studio</h2>${rels().length?`<p class="mute">Shoot a music video for a release. Bigger budgets and a style that suits your genre work better. Takes a week.</p><label for="vr">Release</label><select id="vr">${rels().map((x,i)=>`<option value="${i}" ${x.video?"disabled":""}>${esc(x.t)}${x.video?" (has video)":""}`).join("")}</select><label for="vs">Style</label><select id="vs">${Object.keys(VFIT).map(x=>`<option>${x}`).join("")}</select><label for="vb">Budget</label><select id="vb">${VB.map((b,i)=>`<option value="${i}" ${S.cash<b[1]?"disabled":""}>${b[0]} ($${fmt(b[1])})`).join("")}</select><button data-a="vidgo">Shoot the video</button>`:`<p class="mute">Release a song first.</p>`}</div>`,
+biz:`<div class="card"><h2>Business</h2><p class="mute">Infinite mode extras. Most take a week.</p>${bz("bghost","Ghostwrite for another artist","cash based on your skill")}${bz("blesson","Teach music lessons","steady small income")}${bz("bsync","Pitch a sync deal","45% chance of a big payout",500)}${bz("bchar","Charity single","+fans and buzz",2000)}${bz("bsign",`Sign an artist to your label (${S.roster}/8)`,"weekly income, needs 2,000 fans",5000,S.fans>=2000&&S.roster<8)}${bz("bfest","Run a music festival","needs 8,000 fans",40000,S.fans>=8000)}</div>`,
+social:`<div class="card"><h2>Social feed</h2><p class="mute">Fan mood: ${mood()}. Replying to fans once a week builds your following.</p><button data-a="reply" ${S.rw===S.week?"disabled":""}>Reply to fans</button></div><div class="card">${S.feed.length?S.feed.map(c=>`<div class="song"><span><b>@${c.u}</b> on “${esc(c.on)}”<br>${c.t}</span></div>`).join(""):`<p class="mute">No comments yet. Release something.</p>`}</div>`,
+band:`<div class="card"><h2>Your ${esc(S.genre)} band</h2><p class="mute">Members raise song and show quality. Salary: $${fmt(bandLv()*120)} per week. If you can’t pay, someone quits. Switching genre breaks up the band.</p>${roles().map((r,i)=>{const l=S.band[r],hc=1500*(1+Object.keys(S.band).length);return `<div class="song"><span>${r} <span class="mute">${l?"level "+l+" of 5":"not hired"}</span></span>${!l?`<button class="alt" data-a="hire${i}" ${S.cash<hc?"disabled":""}>Hire ($${fmt(hc)})</button>`:l<5?`<button class="alt" data-a="trn${i}" ${S.cash<l*1000?"disabled":""}>Train ($${fmt(l*1000)})</button>`:`<span class="mute">Maxed</span>`}</div>`}).join("")}</div>`,
+trophies:`<div class="card"><h2>Achievements</h2><p class="mute">${Object.keys(S.ach).length} of ${ACH.length} unlocked. Each pays a small reward.</p>${ACH.map(a=>`<div class="song"><span>${S.ach[a[0]]?"✓ ":""}${a[1]}</span><span class="mute">$${fmt(a[2])}${S.ach[a[0]]?" earned":""}</span></div>`).join("")}</div>`,
 news:`<div class="card" id="log"><h2>News</h2>${S.log.map(l=>`<p>${l}</p>`).join("")}</div>`};
-app.innerHTML=`<h1>${esc(S.name)}</h1><p class="mute">${esc(S.genre)}, ${S.label?"signed to "+S.label.n:"independent"}, week ${S.week}</p>
-<div class="card stats"><div><b>$${fmt(S.cash)}</b><span>Cash</span></div><div><b>${fmt(S.fans)}</b><span>Fans (goal ${fmt(WIN)})</span></div><div><b>${S.skill}</b><span>Skill</span></div><div><b>${S.hype}</b><span>Buzz</span></div></div>
+const tabs=[["create","Create"],["music","Music"],["shows","Shows"],["social","Social"],["band","Band"],["career","Career"],...(inf?[["biz","Business"]]:[]),["trophies","Trophies"],["news","News"]];
+const mode=S.mode==="speed"?`Speedrun, week ${S.week}`:S.mode==="inf"?`Infinite, week ${S.week}`:`week ${S.week}`;
+app.innerHTML=`<h1>${esc(S.name)}</h1><p class="mute">${esc(S.genre)}, ${S.label?"signed to "+S.label.n:"independent"}, ${mode}</p>
+<div class="card stats"><div><b>$${fmt(S.cash)}</b><span>Cash</span></div><div><b>${fmt(S.fans)}</b><span>Fans${inf?"":" (goal "+fmt(WIN)+")"}</span></div><div><b>${S.skill}</b><span>Skill</span></div><div><b>${S.hype}</b><span>Buzz</span></div></div>
 ${S.fresh.length?`<div class="card fresh" role="status">${S.fresh.map(l=>`<p>${l}</p>`).join("")}</div>`:""}
 ${r?`<div class="card rel">${r.cov}<div><h2>${r.h}</h2>${r.lines.map(l=>`<p>${l}</p>`).join("")}<button data-a="ok">Continue</button></div></div>`:""}
 ${e?`<div class="card"><h2>${e[0]}</h2><p>${e[1]}</p>${[3,4].map((k,i)=>`<button ${i?'class="alt"':""} data-a="e${i}" ${e[k][1]<0&&S.cash<-e[k][1]?"disabled":""}>${e[k][0]}</button>`).join("")}</div>`:""}
-${o?`<div class="card"><h2>${o.n} wants to sign you</h2><p>Advance: <b>$${fmt(o.adv)}</b>. They take ${o.cut*100}% and boost your reach ×${o.promo}. You must release something at least every 8 weeks.</p><p class="mute">${fit(o)?"They love your sound.":"Your genre isn’t their usual thing, but they like your numbers."}</p><button data-a="yes">Sign the deal</button><button class="alt" data-a="no">Not interested</button></div>`:""}
-<div class="tabs" role="tablist">${[["create","Create"],["music","Music"],["shows","Shows"],["career","Career"],["news","News"]].map(([k,n])=>`<button role="tab" aria-selected="${k===T}" class="tab${k===T?" on":""}" data-t="${k}">${n}${k==="music"&&all.length?` (${all.length})`:""}</button>`).join("")}</div>
-${P[T]}`;
-if($("wr")){$("wr").onclick=()=>write(false);$("cb").onclick=()=>write(true);$("ab").onclick=album}
+${o?`<div class="card"><h2>${o.n} wants to sign you</h2><p>Advance: <b>$${fmt(o.adv)}</b>. They take ${Math.round(o.cut*100)}% for ${o.len} weeks and boost your reach ×${o.promo}. You must release something at least every 8 weeks.</p><p class="mute">${fit(o)?"They love your sound.":"Your genre isn’t their usual thing, but they like your numbers."}</p><button data-a="yes">Sign the deal</button><button class="alt" data-a="nadv" ${o.neg>=2?"disabled":""}>Ask for more money</button><button class="alt" data-a="ncut" ${o.neg>=2?"disabled":""}>Ask for a lower cut</button><button class="alt" data-a="no">Not interested</button></div>`:""}
+<div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===T}" class="tab${k===T?" on":""}" data-t="${k}">${n}${k==="music"&&all.length?` (${all.length})`:""}</button>`).join("")}</div>
+${P[T]||P.create}`;
+if($("wr")){$("wr").onclick=()=>write(false);$("cb").onclick=()=>write(true);$("ab").onclick=album;const pv=()=>{$("cvp").innerHTML=cov($("st").value||$("al").value||"Your title",130,{sh:+$("cs").value,pal:+$("cp").value})};["st","al","cs","cp"].forEach(i=>$(i).oninput=pv);pv()}
 app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a));
 app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.fresh=[];draw()});
 scrollTo(0,0)}
