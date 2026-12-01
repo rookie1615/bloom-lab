@@ -7,11 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: loud, fast, case-opening hype
-   IDEA: a card-shop roll machine — a reel of cards slides right to left and stops on your pull
-   PICTURE: the reel window with a glowing center pin is the first screen
-   COLOUR and TYPE: deep violet night, hot red accent, rarity colours; Anton + Barlow
-   LAYOUT: money bar, tab bar, one panel at a time; stacks on phones */
 :root{color-scheme:dark;--bg:#120e2e;--bg2:#1d1748;--bg3:#2b2468;--ink:#f4f2ff;--mute:#a7a1d4;--acc:#ff4d5e;--ok:#3ddc84;
 --c:#9aa3b5;--u:#3ddc84;--r:#3fa2ff;--e:#b66bff;--l:#ffc93c;--m:#ff5fd2;--g:#7df9ff}
 *{box-sizing:border-box;min-width:0}
@@ -43,7 +38,6 @@ button:disabled{cursor:not-allowed;opacity:.6}
 @keyframes slide{from{opacity:0;transform:translateX(24px)}}
 h2{font-size:28px;margin-bottom:4px}
 .sub{color:var(--mute);font-size:15px;margin:0 0 14px}
-/* reel */
 .reel{position:relative;height:230px;border-radius:18px;background:linear-gradient(#0c0922,#1a1442 50%,#0c0922);border:2px solid var(--bg3);overflow:hidden;box-shadow:inset 0 0 40px #000a}
 .reel::before,.reel::after{content:"";position:absolute;top:0;bottom:0;width:18%;z-index:2;pointer-events:none}
 .reel::before{left:0;background:linear-gradient(90deg,#0c0922,transparent)}
@@ -61,3 +55,642 @@ h2{font-size:28px;margin-bottom:4px}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
 .go{white-space:nowrap;flex:1 1 220px;background:linear-gradient(180deg,#ff6b78,var(--acc));font-family:Anton,sans-serif;font-size:24px;padding:0 34px;min-height:58px;box-shadow:0 5px 0 #a3202e;position:relative;overflow:hidden}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff6 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.6s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.ghost{background:var(--bg3);font-weight:800;padding:0 16px}
+.ghost.on{background:var(--ok);color:#052}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.pack{text-align:left;padding:12px;background:linear-gradient(150deg,var(--p1),var(--p2));box-shadow:0 5px 0 #0006;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.pack.sel{outline:3px solid #fff;transform:translateY(-3px)}
+.pack .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pack h3{font-size:20px}
+.pack .pr{font-weight:800;background:#0005;padding:0 10px;border-radius:99px;white-space:nowrap}
+.pack small{opacity:.9;font-size:13px}
+.odds{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#0004}
+.odds i{display:block;background:var(--k)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--bg2);border-left:4px solid var(--k);padding:3px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
+.card{--w:150px;width:var(--w);aspect-ratio:3/4.3;border-radius:10px;background:#dfe6f0;padding:4px;flex:none;position:relative;box-shadow:0 6px 16px #0007}
+.card.glow{box-shadow:0 0 26px 2px var(--k)}
+.card .lbl{background:#d6202a;color:#fff;font-size:13px;font-weight:800;display:flex;justify-content:space-between;padding:2px 5px;border-radius:4px 4px 0 0;line-height:1.4}
+.lbl.g9{background:#4a5568!important}.lbl.lo{background:#7b8798!important}
+.card .face{height:calc(100% - 19px);border:4px solid var(--k);border-top:0;background:#fff;color:#111;display:flex;flex-direction:column;border-radius:0 0 6px 6px;overflow:hidden}
+.card.m .face{animation:hue 3s linear infinite}
+.card.goat{background:conic-gradient(from var(--a,0deg),#7df9ff,#fff,#ffc93c,#ff5fd2,#7df9ff);animation:spinb 2s linear infinite;box-shadow:0 0 34px 8px #7df9ff}
+.card .art{flex:1;background:linear-gradient(160deg,var(--t1),var(--t2));display:grid;place-items:center;position:relative}
+.card .art svg,.mini svg.pl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:94%;width:auto;filter:drop-shadow(0 4px 4px #0008)}
+.card .art,.mini{background:radial-gradient(circle at 50% 28%,#fff6,transparent 55%),repeating-linear-gradient(120deg,#ffffff14 0 8px,transparent 8px 22px),radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--t1) 45%,transparent),transparent 70%),linear-gradient(170deg,var(--t2),#0a0a18)!important;overflow:hidden}
+.card .art::before{content:"";position:absolute;inset:0;background:radial-gradient(#0003 1px,transparent 1.5px) 0 0/6px 6px;pointer-events:none}
+.card .art .tn{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000a);color:#fff;font:400 15px Anton,sans-serif;letter-spacing:.5px;text-align:center;padding:10px 4px 3px;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.holo .art::after,.mini.holo::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 30%,#fff8 42%,#ff9cf5aa 48%,#7ee7ffaa 54%,transparent 66%) 0 0/250% 100%;animation:holo 3.2s linear infinite}
+@keyframes holo{from{background-position:120% 0}to{background-position:-120% 0}}
+.card .rar{z-index:4}
+.card .rar{position:absolute;top:5px;left:5px;font-size:13px;font-weight:800;background:var(--k);color:#111;padding:0 6px;border-radius:99px}
+.card .set{position:absolute;top:4px;right:4px;font-size:10px;font-weight:800;background:#0007;color:#fff;padding:0 6px;border-radius:99px}
+.card .meta{padding:4px 6px 5px;line-height:1.2}
+.pn{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:13px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inc{font-weight:800;font-size:14px;color:#086b35;white-space:nowrap}
+.eqb{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:var(--ok);color:#052;font-size:13px;font-weight:800;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.modal{position:fixed;inset:0;top:var(--hh,110px);background:#000c;display:none;place-items:center;z-index:60;padding:16px;overflow:hidden}
+.modal.on{display:grid}
+.rv{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.rays{position:absolute;width:520px;height:520px;top:50%;left:50%;margin:-300px 0 0 -260px;background:repeating-conic-gradient(var(--k) 0 8deg,transparent 8deg 22deg);opacity:.35;border-radius:50%;mask:radial-gradient(circle,#000 20%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);animation:spin 9s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rv .card{--w:210px;animation:popin .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+.rv h3{font-size:30px;color:var(--k);text-shadow:0 3px 0 #000}
+.stamp{position:absolute;top:44%;right:-30px;font-family:Anton,sans-serif;font-size:22px;color:#fff;background:#d6202a;padding:4px 12px;border-radius:8px;transform:rotate(12deg);box-shadow:0 4px 0 #0008;opacity:0;animation:stamp .4s .55s cubic-bezier(.3,1.8,.5,1) forwards;white-space:nowrap}
+.stamp.g9{background:#4a5568}.stamp.lo{background:#7b8798}
+@keyframes stamp{from{opacity:0;transform:rotate(12deg) scale(2.6)}to{opacity:1;transform:rotate(12deg) scale(1)}}
+.rvbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rvbtn .main{background:var(--ok);color:#052;font-weight:800;padding:0 20px}
+.conf{position:absolute;top:-10px;width:10px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;justify-items:center}
+.slot{width:100%;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.slot .card{--w:100%;animation:popin .4s ease-out}
+.empty{width:100%;aspect-ratio:3/4.3;border-radius:12px;border:3px dashed var(--bg3);display:grid;place-items:center;color:var(--mute);font-weight:800;text-align:center;padding:10px}
+.locked{opacity:.5}
+.small{min-height:38px;font-size:14px;padding:0 12px;background:var(--bg3);font-weight:800;width:100%}
+.small.g{background:var(--ok);color:#052}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.inv .card{--w:100%}
+.item{display:flex;flex-direction:column;gap:6px}
+.item .row{display:flex;gap:6px}
+.rb{background:var(--bg2);border:1px solid var(--bg3);border-radius:18px;padding:22px;display:grid;gap:14px;max-width:620px}
+.big{font-family:Anton,sans-serif;font-size:clamp(34px,7vw,48px);line-height:1}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats3 div{background:var(--bg3);border-radius:12px;padding:10px;text-align:center}
+.stats3 b{display:block;font-family:Anton,sans-serif;font-size:26px}
+.stats3 span{font-size:13px;color:var(--mute)}
+.prog{height:18px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--e),var(--m));transition:width .3s}
+.rbgo{background:linear-gradient(90deg,var(--e),var(--m));font-family:Anton,sans-serif;font-size:22px;min-height:56px}
+.flashw{position:fixed;inset:0;background:#fff;z-index:80;pointer-events:none;animation:fw .9s forwards}
+@keyframes fw{to{opacity:0}}
+.ask{background:var(--bg2);padding:20px;border-radius:16px;max-width:340px;text-align:center}
+.ask .rvbtn{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000e;padding:10px 16px;border-radius:12px;z-index:90;max-width:90vw;text-align:center;font-weight:600;transition:opacity .3s;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.help{background:var(--bg2);border:1px solid var(--bg3);border-radius:16px;padding:4px 16px;margin-bottom:16px}
+.help summary{font-family:Anton,sans-serif;font-size:22px;cursor:pointer;padding:10px 0;min-height:44px}
+.help ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+.help b{color:var(--l)}
+.grades{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.status{background:var(--bg2);border-radius:12px;padding:10px 14px;font-weight:600;margin:0 0 14px}
+.status b{color:var(--l)}
+.why{color:#e4e0ff;font-size:16px;max-width:360px;margin:0;background:#120e2ef0;padding:8px 12px;border-radius:10px}
+.why b{color:#fff}
+.pack .need{font-size:14px;font-weight:800;background:#0006;padding:1px 8px;border-radius:6px;align-self:flex-start}
+.mub{position:absolute;top:5px;right:5px;z-index:4;font-size:13px;font-weight:800;padding:0 7px;border-radius:99px;color:#111;background:var(--mc)}
+.card[data-mu]{background:var(--mc)}
+.card[data-mu="2"]{background:conic-gradient(from var(--a,0deg),#ff5fd2,#ffc93c,#3ddc84,#3fa2ff,#b66bff,#ff5fd2);animation:spinb 3s linear infinite}
+.card[data-mu="3"]{background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/14px 14px,radial-gradient(#fff8 1px,transparent 1.5px) 7px 7px/14px 14px,linear-gradient(135deg,#2b1a6b,#0c1a4a);box-shadow:0 0 22px #7b5cff}
+.card[data-mu="4"]{background:radial-gradient(circle,#5b1a8c,#000 70%);box-shadow:0 0 28px 4px #a020f0}
+.card[data-mu="3"] .mub,.card[data-mu="4"] .mub{color:#fff}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinb{to{--a:360deg}}
+.lab{background:var(--bg2);border:1px solid var(--bg3);border-radius:18px;padding:18px;display:grid;gap:14px;max-width:420px;width:100%;max-height:calc(100vh - var(--hh,110px) - 32px);overflow:auto;justify-items:center;text-align:center;position:relative}
+.labtop{display:flex;align-items:center;gap:10px;width:calc(100% + 36px);margin:-18px -18px 0;padding:12px 18px;position:sticky;top:-18px;z-index:5;background:var(--bg2);border-bottom:1px solid var(--bg3)}
+.back{width:48px;height:48px;flex:none;background:var(--bg3);font-size:26px;line-height:1;display:grid;place-items:center;padding:0}
+.labtop h2{margin:0}
+.lab .card{--w:180px}
+.lab .card.zap{animation:zap .5s}
+@keyframes zap{30%{transform:scale(1.08) rotate(-3deg);filter:brightness(2)}60%{transform:scale(.97) rotate(2deg)}}
+.opt{width:100%;background:var(--bg3);border-radius:14px;padding:12px;display:grid;gap:8px;text-align:left}
+.opt h3{font-size:20px}.opt p{margin:0;font-size:15px;color:#ddd8ff}
+.opt .chips{margin:0}
+.opt button{background:var(--acc);font-weight:800}
+.res{min-height:24px;font-weight:800;font-size:18px}
+.res.up{color:var(--ok)}.res.down{color:var(--acc)}
+.note{color:var(--mute);font-size:13px;margin-top:26px}
+@media(max-width:600px){.reel{height:200px}.mini{width:96px;height:166px}.strip{top:17px}.go{flex:1 1 100%}.controls .ghost{flex:1}.stats3 b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar"><h1>PACK <span>RUSH</span></h1><div class="cash" aria-label="Your money"><span id="money">$0</span><span id="mps">+$0/s</span></div></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Game sections">
+    <button class="tab" data-t="roll" role="tab" id="t-roll" aria-controls="p-roll">Roll</button>
+    <button class="tab" data-t="slots" role="tab" id="t-slots" aria-controls="p-slots">Slots<span class="dot" id="dotS" aria-hidden="true"></span><span class="sr" id="dotSs"></span></button>
+    <button class="tab" data-t="inv" role="tab" id="t-inv" aria-controls="p-inv">Cards</button>
+    <button class="tab" data-t="reb" role="tab" id="t-reb" aria-controls="p-reb">Rebirth<span class="dot" id="dotR" aria-hidden="true"></span><span class="sr" id="dotRs"></span></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="p-roll" role="tabpanel" aria-labelledby="t-roll">
+    <details class="help" id="help" open>
+      <summary>How to play</summary>
+      <ul>
+        <li><b>Pick a pack</b> below and press <b>Roll</b>. Each roll costs money and gives you 1 card.</li>
+        <li><b>Equip</b> your best cards. Only equipped cards make money. You start with <b>1 slot</b> and can buy up to 3.</li>
+        <li>Rarer cards make more. Going up from Common: Uncommon, Rare, Epic, Legendary, Mythic, and the ultra-rare <b>GOAT</b> (Jordan, Ruth, Brady).</li>
+        <li>Every card gets a <b>PSA grade</b>. The higher the grade, the more it makes:</li>
+      </ul>
+      <div class="grades"><span class="chip" style="--k:#d6202a">PSA 10 = ×10</span><span class="chip" style="--k:#4a5568">PSA 9 = ×3</span><span class="chip" style="--k:#7b8798">PSA 8 = ×1.5</span><span class="chip" style="--k:#7b8798">PSA 7 = ×1</span><span class="chip" style="--k:#7b8798">PSA 6 or lower = ×0.6</span></div>
+      <ul><li>Open a card's <b>Lab</b> to pay for a new PSA grade, or to roll a <b>mutation</b> (Gold ×2 up to Void ×25) that multiplies its money.</li>
+        <li>Bigger packs cost more but their cards earn way more. Save up <b>$1M</b> to <b>Rebirth</b>: it resets your money only, lets you buy 2 more slots, doubles your money, and makes packs a bit pricier.</li></ul>
+    </details>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="reel" id="reel" aria-hidden="true"><div class="pin"></div><div class="strip" id="strip"></div></div>
+    <div class="controls">
+      <button class="go" id="go">ROLL</button>
+      <button class="ghost" id="quick">Faster roll</button>
+      <button class="ghost" id="auto">Auto roll: off</button>
+    </div>
+    <div class="packs" id="packs"></div>
+    <div class="chips" id="odds"></div>
+  </section>
+
+  <section class="panel" id="p-slots" role="tabpanel" aria-labelledby="t-slots">
+    <h2>Money slots</h2>
+    <p class="sub">Only equipped cards make money. Buy more slots here. Rebirth to raise the limit.</p>
+    <div class="controls"><button class="ghost on" id="best">Equip best cards</button></div>
+    <p class="status" id="slotSum"></p>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <section class="panel" id="p-inv" role="tabpanel" aria-labelledby="t-inv">
+    <h2>Your cards</h2>
+    <div class="chips" id="counts"></div>
+    <div class="controls">
+      <button class="ghost" id="sort">Sort: best first</button>
+      <button class="ghost" id="sellC">Sell all Commons</button>
+      <button class="ghost" id="sellU">Sell all unequipped</button>
+    </div>
+    <div class="inv" id="inv"></div>
+    <p class="note" id="more"></p>
+  </section>
+
+  <section class="panel" id="p-reb" role="tabpanel" aria-labelledby="t-reb">
+    <div class="rb">
+      <h2>Rebirth</h2>
+      <p class="sub" style="margin:0">Resets your money to $0. You keep your cards, slots and upgrades. Every rebirth lets you buy 2 more slots and doubles all card earnings, but packs cost 20% more.</p>
+      <div class="stats3"><div><b id="rbN">0</b><span>Rebirths</span></div><div><b id="rbS">1</b><span>Slots</span></div><div><b id="rbM">×1</b><span>Earnings</span></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-weight:800"><span>Next rebirth</span><span id="rbC">$1M</span></div><div class="prog"><i id="rbP" style="width:0"></i></div></div>
+      <p class="sub" style="margin:0" id="rbNext"></p>
+      <p class="status" id="rbNeed" style="margin:0"></p>
+      <button class="rbgo" id="rbGo">REBIRTH</button>
+    </div>
+    <div class="controls" style="margin-top:28px"><button class="ghost" id="reset">Reset whole game</button></div>
+    <p class="note">Real players with drawn art, not photos. Teams are as of mid-2026, so some may have moved since. Progress saves in this browser.</p>
+  </section>
+</main>
+
+<div class="modal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="rvH"></div>
+<div class="modal" id="labM" role="dialog" aria-modal="true" aria-labelledby="labH"><div class="lab" id="lab"></div></div>
+<div class="modal" id="askM" role="alertdialog" aria-modal="true" aria-labelledby="askT"><div class="ask"><p id="askT"></p><div class="rvbtn"><button class="ghost on" id="askY">Yes</button><button class="ghost" id="askN">Cancel</button></div></div></div>
+<div class="toast" id="toast" style="opacity:0" role="status" aria-live="polite"></div>
+
+<script>
+{
+const R=[
+ {k:'c',n:'Common',inc:1,sv:.1},{k:'u',n:'Uncommon',inc:3,sv:.3},{k:'r',n:'Rare',inc:10,sv:1},
+ {k:'e',n:'Epic',inc:40,sv:4},{k:'l',n:'Legendary',inc:200,sv:20},{k:'m',n:'Mythic',inc:1500,sv:120},{k:'g',n:'GOAT',inc:15000,sv:1000}];
+const PACKS=[
+ {n:'Rookie',p:10,set:1,w:[65,25,7.5,2,.45,.05,.002],c:['#ff6b6b','#9e1f35']},
+ {n:'Pro',p:250,set:4,w:[40,35,17,6,1.7,.3,.01],c:['#3fa2ff','#183f9c']},
+ {n:'All-Star',p:5000,set:20,w:[15,30,32,17,5,1,.04],c:['#c07bff','#4f2196']},
+ {n:'Hall of Fame',p:150000,set:100,w:[0,15,38,32,12,3,.15],c:['#ffd75e','#a06a08']},
+ {n:'Legends',p:5e6,set:600,w:[0,0,25,45,22,8,.6],c:['#ff5fd2','#6b1a8c']}];
+const GM={10:10,9:3,8:1.5,7:1};
+const MU=[{n:'Gold',x:2,w:50,c:'linear-gradient(135deg,#ffe48a,#c8900f)'},{n:'Diamond',x:3,w:28,c:'linear-gradient(135deg,#e6fbff,#5fd3ff)'},{n:'Rainbow',x:5,w:14,c:'#fff'},{n:'Galaxy',x:10,w:6.5,c:'#3b2a8f'},{n:'Void',x:25,w:1.5,c:'#5b1a8c'}];
+const muX=c=>c.mu!=null?MU[c.mu].x:1;
+function rollMu(){const t=MU.reduce((a,m)=>a+m.w,0);let x=Math.random()*t;for(let i=0;i<MU.length;i++){x-=MU[i].w;if(x<=0)return i}return 0}
+function rollGrade(){const gr=Math.random()*100;return gr<3?10:gr<15?9:gr<40?8:gr<65?7:1+Math.floor(Math.random()*6)}
+
+const SKIN=['#f1c9a5','#d9a477','#b97a4f','#8d5a3b','#5e3a24'];
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+function player(c){
+  const j=c.t1,a=c.t2,k=SKIN[(c.sk??c.id)%5],n=c.n??((c.id*37)%99+1),f=(c.f??c.id%2)?' transform="translate(100 0) scale(-1 1)"':'';
+  const num=(x,y,sz)=>`<text x="${x}" y="${y}" font-family="Anton,Impact,sans-serif" font-size="${sz}" fill="${lum(j)>.6?a:'#fff'}" stroke="${lum(j)>.6?'none':a}" stroke-width=".8" text-anchor="middle"${f?' transform="translate('+(2*x)+' 0) scale(-1 1)"':''}>${n}</text>`;
+  let g='';
+  if(c.sp=='Baseball')g=`
+   <path d="M43 72 L33 111 M57 72 L67 111" stroke="#eef1f5" stroke-width="12" stroke-linecap="round"/>
+   <path d="M35 101 L33 111 M65 101 L67 111" stroke="${j}" stroke-width="12" stroke-linecap="round"/>
+   <ellipse cx="31" cy="115" rx="8" ry="3.5" fill="#111"/><ellipse cx="69" cy="115" rx="8" ry="3.5" fill="#111"/>
+   <path d="M36 45 Q50 38 64 45 L61 75 L39 75Z" fill="${j}"/><rect x="39" y="71" width="22" height="4" fill="#222"/>${num(50,64,15)}
+   <path d="M38 48 L54 44 L60 38" stroke="${k}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M62 48 L62 40" stroke="${k}" stroke-width="6" stroke-linecap="round"/>
+   <path d="M61 38 L82 6" stroke="#c98b4c" stroke-width="4" stroke-linecap="round"/><path d="M72 22 L83 5" stroke="#d99a5a" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="50" cy="31" r="8.5" fill="${k}"/><path d="M41 30 Q41 20 50 20 Q59 20 59 30Z" fill="${j}"/><path d="M57 29 L67 30 L57 32Z" fill="${j}"/>`;
+  else if(c.sp=='Football')g=`
+   <path d="M44 76 L36 111 M56 76 L67 108" stroke="${a}" stroke-width="12" stroke-linecap="round" filter="brightness(1.6)"/>
+   <ellipse cx="34" cy="115" rx="8" ry="3.5" fill="#111"/><ellipse cx="69" cy="112" rx="8" ry="3.5" fill="#111"/>
+   <path d="M36 48 L28 60" stroke="${j}" stroke-width="9" stroke-linecap="round"/><circle cx="27" cy="62" r="4" fill="${k}"/>
+   <path d="M64 46 L76 34 L74 18" stroke="${j}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="17" r="4" fill="${k}"/>
+   <ellipse cx="74" cy="10" rx="8" ry="4.6" transform="rotate(-35 74 10)" fill="#7a3b12" stroke="#0005"/><path d="M71 12 L77 8" stroke="#fff" stroke-width="1.2"/>
+   <path d="M33 44 Q50 34 67 44 L62 78 L38 78Z" fill="${j}"/><ellipse cx="50" cy="44" rx="20" ry="7" fill="${j}" stroke="#0003"/>${num(50,67,17)}
+   <circle cx="50" cy="28" r="11" fill="${a}" filter="brightness(1.5)"/><path d="M50 17 L50 39" stroke="${j}" stroke-width="3"/>
+   <path d="M55 29 L62 29 M55 33 L62 33 M60 26 L60 37" stroke="#ccc" stroke-width="1.8"/>`;
+  else g=`
+   <path d="M43 85 L38 109 M57 85 L64 104" stroke="${k}" stroke-width="8" stroke-linecap="round"/>
+   <ellipse cx="37" cy="113" rx="7" ry="3.5" fill="#fff" stroke="#0004"/><ellipse cx="66" cy="108" rx="7" ry="3.5" fill="#fff" stroke="#0004"/>
+   <path d="M38 71 L62 71 L64 89 L52 89 L50 82 L48 89 L36 89Z" fill="${j}" stroke="#0003"/>
+   <path d="M43 46 L36 26 L43 10 M57 46 L64 26 L57 10" stroke="${k}" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M40 44 Q50 40 60 44 L61 73 L39 73Z" fill="${j}"/><path d="M44 44 Q50 50 56 44" fill="${k}"/>${num(50,65,15)}
+   <circle cx="50" cy="33" r="8.5" fill="${k}"/><rect x="41.5" y="27" width="17" height="3.5" fill="${a}" filter="brightness(1.6)"/>
+   <circle cx="50" cy="7" r="7.5" fill="#f07c22" stroke="#3a1a00" stroke-width=".8"/><path d="M42.5 7 H57.5 M50 -.5 V14.5" stroke="#3a1a00" stroke-width=".8"/>`;
+  return `<svg class="pl" viewBox="0 0 100 120" aria-hidden="true"><g${f}>${g}</g></svg>`;
+}
+const $=id=>document.getElementById(id);
+const TC={Bulls:['#ce1141','#1a1a1a'],Yankees:['#e8ecef','#0c2340'],Patriots:['#c60c30','#002244'],Dodgers:['#f2f2f2','#005a9c'],Lakers:['#fdb927','#552583'],'49ers':['#aa0000','#3d0000'],
+Chiefs:['#e31837','#5c0d18'],Bills:['#2a63c9','#00205b'],Mariners:['#13878a','#0c2c56'],Warriors:['#ffc72c','#1d428a'],Nuggets:['#fec524','#0e2240'],Spurs:['#c4ced4','#000000'],
+Ravens:['#6a4fd1','#241773'],Bengals:['#fb4f14','#000000'],Vikings:['#ffc62f','#4f2683'],Eagles:['#a5acaf','#004c54'],Bucks:['#eee1c6','#00471b'],Thunder:['#1e8fd8','#002d62'],
+Timberwolves:['#78be20','#0c2340'],Mets:['#ff5910','#002d72'],Royals:['#1d6fd1','#004687'],Pirates:['#fdb827','#27251f'],Cowboys:['#b0b7bc','#041e42'],Rams:['#ffa300','#003594'],
+Commanders:['#ffb612','#5a1414'],Raiders:['#a5acaf','#000000'],Braves:['#ce1141','#13274f'],Padres:['#ffc425','#2f241d'],Orioles:['#df4601','#000000'],Reds:['#c6011f','#000000'],
+Tigers:['#fa4616','#0c2340'],Knicks:['#f58426','#006bb6'],Suns:['#e56020','#1d1160'],Pacers:['#fdbb30','#002d62'],Pistons:['#c8102e','#1d42ba'],Celtics:['#1aa35f','#00331d'],
+Falcons:['#a71930','#000000'],Lions:['#0076b6','#0a2540'],Texans:['#a71930','#03202f'],Jets:['#1f8a5c','#0b2e1f'],Diamondbacks:['#a71930','#3b0d14'],'Blue Jays':['#1d6fd1','#134a8e'],
+Magic:['#0077c0','#000000'],Raptors:['#ce1141','#000000'],Cavaliers:['#fdbb30','#860038'],Saints:['#d3bc8d','#101820'],Packers:['#ffb612','#203731'],Brewers:['#ffc52f','#12284b'],
+Rangers:['#c0111f','#003278'],Rockets:['#ce1141','#000000'],Pelicans:['#c8102e','#0c2340'],'SF Giants':['#fd5a1e','#27251f'],'NY Giants':['#2a4fb5','#0b2265'],'Red Sox':['#bd3039','#0c2340'],Browns:['#ff3c00','#311d00'],Colts:['#2d6bc4','#002c5f'],Bears:['#c83803','#0b162a'],'76ers':['#ed174c','#006bb6'],Angels:['#ba0021','#003263'],'STL Cardinals':['#c41e3a','#0c2340'],Mavericks:['#1f74c4','#002b5e'],Heat:['#98002e','#000000'],Dolphins:['#008e97','#003a40'],Clippers:['#c8102e','#1d428a'],Phillies:['#e81828','#002d72'],Astros:['#eb6e1f','#002d62'],Steelers:['#ffb612','#101820'],'Trail Blazers':['#e03a3e','#000000'],Grizzlies:['#5d76a9','#12173f'],'AZ Cardinals':['#97233f','#000000'],Hawks:['#e03a3e','#26282a'],Buccaneers:['#d50a0a','#34302b'],Jazz:['#f9a01b','#002b5c'],Kings:['#8a5bd6','#5a2d81']};
+const SPN={B:'Baseball',F:'Football',K:'Basketball'};
+const PL=`6|Michael Jordan|Bulls|SG|K
+6|Babe Ruth|Yankees|RF|B
+6|Tom Brady|Patriots|QB|F
+5|LeBron James|Lakers|SF|K
+5|Kobe Bryant|Lakers|SG|K
+5|Magic Johnson|Lakers|PG|K
+5|Kareem Abdul-Jabbar|Lakers|C|K
+5|Larry Bird|Celtics|SF|K
+5|Shaquille O'Neal|Lakers|C|K
+5|Wilt Chamberlain|76ers|C|K
+5|Stephen Curry|Warriors|PG|K
+5|Shohei Ohtani|Dodgers|DH|B
+5|Willie Mays|SF Giants|CF|B
+5|Hank Aaron|Braves|RF|B
+5|Jackie Robinson|Dodgers|2B|B
+5|Mickey Mantle|Yankees|CF|B
+5|Ted Williams|Red Sox|LF|B
+5|Lou Gehrig|Yankees|1B|B
+5|Jerry Rice|49ers|WR|F
+5|Jim Brown|Browns|RB|F
+5|Joe Montana|49ers|QB|F
+5|Peyton Manning|Colts|QB|F
+5|Walter Payton|Bears|RB|F
+5|Lawrence Taylor|NY Giants|LB|F
+5|Barry Sanders|Lions|RB|F
+5|Patrick Mahomes|Chiefs|QB|F
+4|Aaron Judge|Yankees|RF|B
+4|Derek Jeter|Yankees|SS|B
+4|Ken Griffey Jr.|Mariners|CF|B
+4|Mike Trout|Angels|CF|B
+4|Albert Pujols|STL Cardinals|1B|B
+4|Ichiro Suzuki|Mariners|RF|B
+4|Mariano Rivera|Yankees|RP|B
+4|Clayton Kershaw|Dodgers|SP|B
+4|Roberto Clemente|Pirates|RF|B
+4|Josh Allen|Bills|QB|F
+4|Aaron Rodgers|Packers|QB|F
+4|Drew Brees|Saints|QB|F
+4|Randy Moss|Vikings|WR|F
+4|Emmitt Smith|Cowboys|RB|F
+4|Travis Kelce|Chiefs|TE|F
+4|Deion Sanders|Cowboys|CB|F
+4|Ray Lewis|Ravens|LB|F
+4|Calvin Johnson|Lions|WR|F
+4|Nikola Jokić|Nuggets|C|K
+4|Victor Wembanyama|Spurs|C|K
+4|Kevin Durant|Rockets|SF|K
+4|Tim Duncan|Spurs|PF|K
+4|Dirk Nowitzki|Mavericks|PF|K
+4|Allen Iverson|76ers|PG|K
+4|Dwyane Wade|Heat|SG|K
+4|Hakeem Olajuwon|Rockets|C|K
+3|Lamar Jackson|Ravens|QB|F
+3|Joe Burrow|Bengals|QB|F
+3|Justin Jefferson|Vikings|WR|F
+3|Ja'Marr Chase|Bengals|WR|F
+3|Saquon Barkley|Eagles|RB|F
+3|Derrick Henry|Ravens|RB|F
+3|Odell Beckham Jr.|NY Giants|WR|F
+3|Tyreek Hill|Dolphins|WR|F
+3|Rob Gronkowski|Patriots|TE|F
+3|Giannis Antetokounmpo|Bucks|PF|K
+3|Luka Dončić|Lakers|PG|K
+3|Shai Gilgeous-Alexander|Thunder|PG|K
+3|Anthony Edwards|Timberwolves|SG|K
+3|Kyrie Irving|Mavericks|PG|K
+3|James Harden|Clippers|SG|K
+3|Kevin Garnett|Celtics|PF|K
+3|Paul Pierce|Celtics|SF|K
+3|Mookie Betts|Dodgers|SS|B
+3|Juan Soto|Mets|RF|B
+3|Bobby Witt Jr.|Royals|SS|B
+3|Paul Skenes|Pirates|SP|B
+3|Freddie Freeman|Dodgers|1B|B
+3|Bryce Harper|Phillies|1B|B
+3|David Ortiz|Red Sox|DH|B
+3|Pedro Martinez|Red Sox|SP|B
+3|Randy Johnson|Diamondbacks|SP|B
+2|Jalen Hurts|Eagles|QB|F
+2|Christian McCaffrey|49ers|RB|F
+2|CeeDee Lamb|Cowboys|WR|F
+2|Puka Nacua|Rams|WR|F
+2|Jayden Daniels|Commanders|QB|F
+2|Brock Bowers|Raiders|TE|F
+2|Micah Parsons|Packers|LB|F
+2|T.J. Watt|Steelers|LB|F
+2|Myles Garrett|Browns|DE|F
+2|Davante Adams|Rams|WR|F
+2|George Kittle|49ers|TE|F
+2|Ronald Acuña Jr.|Braves|RF|B
+2|Fernando Tatis Jr.|Padres|RF|B
+2|Gunnar Henderson|Orioles|SS|B
+2|Elly De La Cruz|Reds|SS|B
+2|Tarik Skubal|Tigers|SP|B
+2|Manny Machado|Padres|3B|B
+2|Jose Altuve|Astros|2B|B
+2|Francisco Lindor|Mets|SS|B
+2|Jalen Brunson|Knicks|PG|K
+2|Devin Booker|Suns|SG|K
+2|Tyrese Haliburton|Pacers|PG|K
+2|Cade Cunningham|Pistons|PG|K
+2|Jayson Tatum|Celtics|SF|K
+2|Damian Lillard|Trail Blazers|PG|K
+2|Ja Morant|Grizzlies|PG|K
+2|Zion Williamson|Pelicans|PF|K
+2|Anthony Davis|Mavericks|PF|K
+1|Bijan Robinson|Falcons|RB|F
+1|Jahmyr Gibbs|Lions|RB|F
+1|Amon-Ra St. Brown|Lions|WR|F
+1|C.J. Stroud|Texans|QB|F
+1|Garrett Wilson|Jets|WR|F
+1|Jordan Love|Packers|QB|F
+1|Caleb Williams|Bears|QB|F
+1|Malik Nabers|NY Giants|WR|F
+1|Marvin Harrison Jr.|AZ Cardinals|WR|F
+1|Nick Bosa|49ers|DE|F
+1|Corbin Carroll|Diamondbacks|RF|B
+1|Julio Rodríguez|Mariners|CF|B
+1|Vladimir Guerrero Jr.|Blue Jays|1B|B
+1|Yordan Alvarez|Astros|DH|B
+1|Corey Seager|Rangers|SS|B
+1|Cal Raleigh|Mariners|C|B
+1|Jalen Williams|Thunder|SF|K
+1|Paolo Banchero|Magic|PF|K
+1|Scottie Barnes|Raptors|SF|K
+1|Evan Mobley|Cavaliers|PF|K
+1|Donovan Mitchell|Cavaliers|SG|K
+1|Trae Young|Hawks|PG|K
+1|Jimmy Butler|Warriors|SF|K
+1|Joel Embiid|76ers|C|K
+1|Bam Adebayo|Heat|C|K
+0|Chris Olave|Saints|WR|F
+0|Kyren Williams|Rams|RB|F
+0|Drake London|Falcons|WR|F
+0|Sam LaPorta|Lions|TE|F
+0|Josh Jacobs|Packers|RB|F
+0|Jonathan Taylor|Colts|RB|F
+0|Baker Mayfield|Buccaneers|QB|F
+0|Mike Evans|Buccaneers|WR|F
+0|Kyle Hamilton|Ravens|S|F
+0|Riley Greene|Tigers|LF|B
+0|Adley Rutschman|Orioles|C|B
+0|William Contreras|Brewers|C|B
+0|Jackson Merrill|Padres|CF|B
+0|Wyatt Langford|Rangers|LF|B
+0|Jazz Chisholm Jr.|Yankees|2B|B
+0|Matt Olson|Braves|1B|B
+0|Spencer Strider|Braves|SP|B
+0|Alperen Şengün|Rockets|C|K
+0|Franz Wagner|Magic|SF|K
+0|Derrick White|Celtics|SG|K
+0|Mikal Bridges|Knicks|SF|K
+0|Trey Murphy III|Pelicans|SF|K
+0|Jaren Jackson Jr.|Grizzlies|PF|K
+0|Tyrese Maxey|76ers|PG|K
+0|Lauri Markkanen|Jazz|PF|K
+0|Domantas Sabonis|Kings|C|K
+0|De'Aaron Fox|Spurs|PG|K`.split('\n').map(l=>{const[t,nm,tm,pos,sp]=l.split('|');return{t:+t,nm,tm,pos,sp:SPN[sp]}});
+function realPlayer(ri){const p=pick(PL.filter(x=>x.t===ri));const c=TC[p.tm];return{nm:p.nm,tm:p.tm,pos:p.pos,sp:p.sp,t1:c[0],t2:c[1],real:1}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>{if(n<1000)return (n<10&&n%1)?n.toFixed(1):Math.floor(n).toString();const u=['K','M','B','T','Qa','Qi','Sx','Sp'];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(n<10?2:n<100?1:0)+u[i]};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+let S={money:25,cards:[],eq:[null],own:1,spd:0,autoOwn:false,reb:0,uid:1,pack:0,auto:false,sort:'best',tab:'roll',last:Date.now()};
+try{const s=JSON.parse(localStorage.getItem('packrush2'));if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+if(!Array.isArray(S.cards))S.cards=[];if(!Array.isArray(S.eq))S.eq=[null];
+if(!(typeof S.money==='number'&&isFinite(S.money)&&S.money>=0))S.money=25;
+if(!PACKS[S.pack])S.pack=0;if(!(S.reb>=0))S.reb=0;if(!(S.spd>=0&&S.spd<=3))S.spd=0;
+if(!['roll','slots','inv','reb'].includes(S.tab))S.tab='roll';if(!(S.last>0))S.last=Date.now();
+S.cards=S.cards.filter(c=>c&&typeof c==='object'&&R[c.r]);
+{let mx=0;S.cards.forEach(c=>{if(typeof c.id==='number')mx=Math.max(mx,c.id)});if(!(S.uid>mx))S.uid=mx+1;
+ S.cards.forEach(c=>{if(typeof c.id!=='number')c.id=S.uid++;if(!PACKS[c.pk])c.pk=0;if(!(c.s>0))c.s=PACKS[c.pk].set;if(!(c.g>=1&&c.g<=10))c.g=7;if(c.mu!=null&&!MU[c.mu])c.mu=null})}
+S.eq=S.eq.map(id=>S.cards.some(c=>c.id===id)?id:null);
+if(!(S.own>=1))S.own=null;
+const slots=()=>S.own;
+const slotCap=()=>3+2*S.reb;
+const slotCost=()=>150*Math.pow(10,S.own-1);
+const packMult=()=>Math.pow(1.2,S.reb);
+const pp=k=>Math.round(k.p*packMult());
+const mult=()=>Math.pow(2,S.reb);
+if(S.own==null)S.own=Math.max(1,S.eq.length);S.eq=S.eq.slice(0,S.own);while(S.eq.length<S.own)S.eq.push(null);
+S.cards.forEach(c=>{if(!c.real||!PL.some(p=>p.nm===c.nm&&p.t===c.r))Object.assign(c,realPlayer(c.r))});
+const byId=id=>S.cards.find(c=>c.id===id);
+const income=c=>R[c.r].inc*(GM[c.g]||.6)*c.s*mult()*muX(c);
+const regradeCost=c=>Math.max(5,Math.round(R[c.r].inc*c.s*mult()*20*Math.pow(1.5,c.rc||0)));
+const mutateCost=c=>Math.max(20,Math.round(R[c.r].inc*(GM[c.g]||.6)*c.s*mult()*60*Math.pow(1.6,c.mc||0)));
+const EV=PACKS.map(p=>{const t=p.w.reduce((a,b)=>a+b,0);return p.w.reduce((a,w,i)=>a+w/t*R[i].sv,0)});
+const sellV=c=>Math.max(1,Math.round(PACKS[c.pk].p*.5*R[c.r].sv/EV[c.pk]*(GM[c.g]||.6)/1.5*muX(c)));
+const mps=()=>S.eq.reduce((a,id)=>{const c=id&&byId(id);return a+(c?income(c):0)},0);
+const rbCost=()=>1e6*Math.pow(10,S.reb);
+const isEq=id=>S.eq.includes(id);
+
+function gen(p){
+  const tot=p.w.reduce((a,b)=>a+b,0);let x=Math.random()*tot,ri=0;
+  for(;ri<R.length-1;ri++){x-=p.w[ri];if(x<=0)break}
+  const g=rollGrade();
+  return {id:0,r:ri,g,s:p.set,pk:PACKS.indexOf(p),...realPlayer(ri),n:1+Math.floor(Math.random()*99),sk:Math.floor(Math.random()*5),f:Math.random()<.5?1:0,mu:Math.random()<.03?rollMu():null};
+}
+const lc=g=>g>=10?'':g==9?'g9':'lo';
+function cardHTML(c,extra=''){
+  const rr=R[c.r];
+  return `<div role="img" aria-label="${esc((c.mu!=null?MU[c.mu].n+' ':'')+rr.n+' '+c.nm+', PSA '+c.g+', earns $'+fmt(income(c))+' per second')}" class="card ${c.r>=5?'m':''} ${c.r==6?'goat':''} ${c.r>=4||c.g==10?'glow':''} ${c.r>=2?'holo':''}" style="--k:var(--${rr.k})${c.mu!=null?';--mc:'+MU[c.mu].c:''}"${c.mu!=null?' data-mu="'+c.mu+'"':''}><div class="lbl ${lc(c.g)}"><span>PSA ${c.g}${c.g==10?' GEM MINT':''}</span></div>
+  <div class="face"><div class="art" style="--t1:${esc(c.t1)};--t2:${esc(c.t2)}"><span class="rar">${rr.n}</span>${c.mu!=null?`<span class="mub">${MU[c.mu].n} ×${MU[c.mu].x}</span>`:''}${player(c)}<span class="tn">${esc(c.tm)}</span></div>
+  <div class="meta"><div class="pn">${esc(c.nm)}</div><div class="tm">${esc(c.pos)} · ${esc(c.sp)}</div><div class="tm">${esc(PACKS[c.pk].n)} pack</div><div class="inc">Earns $${fmt(income(c))}/s</div></div></div>${extra}</div>`;
+}
+const miniHTML=c=>`<div class="mini ${c.r>=5?'m':''} ${c.r>=2?'holo':''}" style="--k:var(--${R[c.r].k});--t1:${esc(c.t1)};--t2:${esc(c.t2)}">${player(c)}<b>${R[c.r].n}</b></div>`;
+
+function tab(t){S.tab=t;document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.t==t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id=='p-'+t));render()}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){tab(b.dataset.t);window.scrollTo(0,0)}};
+$('tabs').onkeydown=e=>{if(e.key!='ArrowRight'&&e.key!='ArrowLeft')return;const ts=[...document.querySelectorAll('.tab')],i=ts.findIndex(b=>b.dataset.t==S.tab),n=ts[(i+(e.key=='ArrowRight'?1:ts.length-1))%ts.length];tab(n.dataset.t);n.focus()};
+try{if(localStorage.getItem('prHelp')=='0')$('help').open=false}catch(e){}
+$('help').ontoggle=()=>{try{localStorage.setItem('prHelp',$('help').open?'1':'0')}catch(e){}};
+
+const CW=()=>window.innerWidth<=600?106:120;
+let rolling=false,endFn=null;
+function idleStrip(){const p=PACKS[S.pack];$('strip').style.transition='none';$('strip').style.transform='translateX(0)';$('strip').innerHTML=Array.from({length:14},()=>miniHTML(gen(p))).join('')}
+function roll(){
+  if(rolling)return;const p=PACKS[S.pack];
+  if(S.money<pp(p)){toast(`You need $${fmt(pp(p)-S.money)} more for a ${p.n} pack`);stopAuto();return}
+  S.money-=pp(p);rolling=true;renderTop();renderRoll();
+  const win=gen(p);win.id=S.uid++;
+  const N=48,WI=42,items=Array.from({length:N},(_,i)=>i==WI?win:gen(p));
+  const st=$('strip');st.style.transition='none';st.style.transform='translateX(0)';st.innerHTML=items.map(miniHTML).join('');
+  void st.offsetWidth;
+  const cw=CW(),W=$('reel').clientWidth,card=cw-10;
+  const target=-(10+WI*cw+card/2-W/2)+(Math.random()-.5)*(card*.7);
+  const dur=SPD[S.spd||0];
+  st.style.transition=`transform ${dur}s cubic-bezier(.12,.75,.12,1)`;st.style.transform=`translateX(${target}px)`;
+  let done=false;
+  endFn=()=>{if(done)return;done=true;endFn=null;st.style.transition='none';st.style.transform=`translateX(${target}px)`;
+    $('reel').classList.remove('shake');void $('reel').offsetWidth;$('reel').classList.add('shake');
+    rolling=false;S.cards.push(win);show(win);save();render()};
+  st.addEventListener('transitionend',endFn,{once:true});
+  setTimeout(()=>endFn&&endFn(),dur*1000+200);
+}
+$('go').onclick=roll;
+$('reel').onclick=()=>{if(rolling&&endFn)endFn()};
+const SPD=[4.6,3.2,2,1.2],SPDC=[2000,50000,1e6];
+const AUTOC=100000;
+$('quick').onclick=()=>{const l=S.spd||0;if(l>=3)return;const c=SPDC[l];if(S.money<c){toast(`You need $${fmt(c-S.money)} more`);return}S.money-=c;S.spd=l+1;bumpMoney();toast(`Roll speed level ${S.spd}!`);renderRoll()};
+$('auto').onclick=()=>{if(!S.autoOwn){if(S.money<AUTOC){toast(`You need $${fmt(AUTOC-S.money)} more for auto roll`);return}S.money-=AUTOC;S.autoOwn=true;bumpMoney();toast('Auto roll bought! Tap it to turn it on.');renderRoll();return}S.auto=!S.auto;renderRoll();if(S.auto&&!rolling&&!$('reveal').classList.contains('on'))roll()};
+function stopAuto(){if(S.auto){S.auto=false;renderRoll()}}
+$('packs').onclick=e=>{const b=e.target.closest('.pack');if(!b||rolling)return;S.pack=+b.dataset.p;renderRoll();idleStrip()};
+
+function worstSlot(){let wi=-1,wv=Infinity;S.eq.forEach((id,i)=>{const c=id&&byId(id);const v=c?income(c):-1;if(v<wv){wv=v;wi=i}});return{wi,wv}}
+function show(c){
+  const m=$('reveal'),rr=R[c.r],{wv}=worstSlot(),better=income(c)>wv;
+  const wc=S.eq.map(id=>id&&byId(id)).find(x=>x&&income(x)===wv),empty=S.eq.includes(null);
+  const why=empty?`You have an empty slot. Equip it to start earning <b>$${fmt(income(c))}/s</b>.`:better?`Earns <b>$${fmt(income(c))}/s</b>, more than your weakest slot (${esc(wc.nm)}, $${fmt(wv)}/s). Equip it to swap them.`:`Earns $${fmt(income(c))}/s. Your equipped cards are better, so keep it or sell it.`;
+  const head=c.r==6?'GOAT PULL!!!':c.mu!=null?MU[c.mu].n.toUpperCase()+' MUTATION!':c.g==10&&c.r>=4?'GEM MINT '+rr.n.toUpperCase()+'!!':c.g==10?'GEM MINT!':c.r>=3?rr.n.toUpperCase()+'!':rr.n;
+  m.style.setProperty('--k',`var(--${rr.k})`);
+  m.innerHTML=`<div class="rv"><div class="rays"></div><h3 id="rvH">${head}</h3><div style="position:relative">${cardHTML(c)}<div class="stamp ${lc(c.g)}" aria-hidden="true">PSA ${c.g}</div></div><p class="why">${why}</p>
+  <div class="rvbtn">${better?`<button class="main" data-a="eq">Equip it</button>`:''}<button class="ghost" data-a="keep">Keep in cards</button><button class="ghost" data-a="sell">Sell for $${fmt(sellV(c))}</button></div></div>`;
+  m.classList.add('on');m.dataset.id=c.id;setTimeout(()=>{const f=m.querySelector('button');f&&f.focus()},50);
+  if(c.r>=4||c.g==10||c.mu!=null)confetti(m,c.r>=5?(c.r==6?120:60):35);
+  if(S.auto)setTimeout(()=>{if(m.classList.contains('on')&&+m.dataset.id===c.id)act(better?'eq':'keep')},S.spd>=2?700:1300);
+}
+function confetti(m,n){const cols=['#ff5fd2','#ffc93c','#3ddc84','#3fa2ff','#b66bff','#ff4d5e'];for(let i=0;i<n;i++){const s=document.createElement('i');s.className='conf';s.style.left=Math.random()*100+'%';s.style.background=pick(cols);s.style.setProperty('--x',(Math.random()*200-100)+'px');s.style.setProperty('--r',(Math.random()*900)+'deg');s.style.animationDelay=Math.random()*.4+'s';m.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+function act(a){
+  const m=$('reveal'),c=byId(+m.dataset.id);m.classList.remove('on');m.innerHTML='';
+  if(c){if(a=='eq')equip(c.id);if(a=='sell')sellIds([c.id])}
+  render();$('go').focus();if(S.auto)setTimeout(roll,250);
+}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('askM').classList.contains('on'))$('askM').classList.remove('on');else if($('labM').classList.contains('on'))closeLab();else if($('reveal').classList.contains('on'))act('keep')}});
+$('reveal').onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
+
+let labId=null,labBusy=false;
+function openLab(id){labId=id;labRender('');$('labM').classList.add('on');setTimeout(()=>{const b=$('lab').querySelector('button');b&&b.focus()},50)}
+function closeLab(){$('labM').classList.remove('on');labId=null;render()}
+function labRender(msg,cls=''){
+  const c=byId(labId);if(!c){closeLab();return}const rc=regradeCost(c),mc=mutateCost(c);
+  $('lab').innerHTML=`<div class="labtop"><button class="back" data-l="x" aria-label="Back">&larr;</button><h2 id="labH">Card lab</h2></div><div id="labCard">${cardHTML(c)}</div><div class="res ${cls}" aria-live="polite">${msg}</div>
+  <div class="opt"><h3>Regrade PSA</h3><p>Send it back to PSA for a new grade. It could go up or down, and each regrade on this card costs more. Right now it's a PSA ${c.g}.</p>
+   <div class="chips"><span class="chip" style="--k:#d6202a">10: 3%</span><span class="chip" style="--k:#4a5568">9: 12%</span><span class="chip" style="--k:#7b8798">8: 25%</span><span class="chip" style="--k:#7b8798">7: 25%</span><span class="chip" style="--k:#7b8798">6 or lower: 35%</span></div>
+   <button data-l="rg" ${S.money<rc||labBusy?'disabled':''}>Regrade for $${fmt(rc)}</button></div>
+  <div class="opt"><h3>Mutate</h3><p>Give it a random mutation that multiplies its earnings. Each try on this card costs more. ${c.mu!=null?`It has <b>${MU[c.mu].n} ×${MU[c.mu].x}</b> now, and a new roll replaces it.`:'It has no mutation yet.'}</p>
+   <div class="chips">${MU.map(m=>`<span class="chip" style="--k:#ffc93c">${m.n} ×${m.x}: ${m.w}%</span>`).join('')}</div>
+   <button data-l="mu" ${S.money<mc||labBusy?'disabled':''}>Mutate for $${fmt(mc)}</button></div>`;
+}
+function labAct(a){
+  const c=byId(labId);if(!c||labBusy)return;if(a=='x'){closeLab();return}
+  const cost=a=='rg'?regradeCost(c):mutateCost(c);if(S.money<cost)return;
+  S.money-=cost;labBusy=true;const before=income(c),old=a=='rg'?c.g:c.mu;
+  if(a=='rg'){c.g=rollGrade();c.rc=(c.rc||0)+1}else{c.mu=rollMu();c.mc=(c.mc||0)+1}
+  labRender('Rolling…');const lc2=$('labCard');let t=0;
+  const spin=setInterval(()=>{const fake=Object.assign({},c,a=='rg'?{g:1+Math.floor(Math.random()*10)}:{mu:Math.floor(Math.random()*MU.length)});lc2.innerHTML=cardHTML(fake);if(++t>12){clearInterval(spin);done()}},70);
+  function done(){labBusy=false;const after=income(c);
+    const what=a=='rg'?`PSA ${old} → PSA ${c.g}`:`${old!=null?MU[old].n:'None'} → ${MU[c.mu].n} ×${MU[c.mu].x}`;
+    const cls=after>before?'up':after<before?'down':'';
+    labRender(`${what} · now earns $${fmt(after)}/s`,cls);
+    const cd=$('labCard').querySelector('.card');cd&&cd.classList.add('zap');
+    if(after>before&&(a=='mu'&&c.mu>=2||a=='rg'&&c.g==10))confetti($('labM'),40);
+    renderTop();save()}
+}
+$('lab').onclick=e=>{const b=e.target.closest('[data-l]');if(b)labAct(b.dataset.l)};
+
+function equip(id){if(isEq(id))return;const e=S.eq.indexOf(null);const i=e>=0?e:worstSlot().wi;S.eq[i]=id;bumpMoney()}
+function equipBest(){const top=[...S.cards].sort((a,b)=>income(b)-income(a)).slice(0,slots());S.eq=S.eq.map((_,i)=>top[i]?top[i].id:null);render();toast('Equipped your best cards')}
+function sellIds(ids){let v=0;S.cards=S.cards.filter(c=>{if(ids.includes(c.id)&&!isEq(c.id)){v+=sellV(c);return false}return true});S.money+=v;if(v){toast(`Sold for $${fmt(v)}`);bumpMoney()}}
+$('best').onclick=equipBest;
+$('slots').onclick=e=>{if(e.target.id=='buySlot'){const c=slotCost();if(S.money>=c&&S.own<slotCap()){S.money-=c;S.own++;S.eq.push(null);bumpMoney();toast(`Slot ${S.own} unlocked!`);render()}return}const lb=e.target.closest('[data-lab]');if(lb){openLab(+lb.dataset.lab);return}const b=e.target.closest('[data-un]');if(b){S.eq[+b.dataset.un]=null;render()}};
+$('inv').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const id=+b.dataset.id;if(b.dataset.x=='lab'){openLab(id);return}if(b.dataset.x=='eq')equip(id);else if(b.dataset.x=='un')S.eq[S.eq.indexOf(id)]=null;else sellIds([id]);render()};
+$('sort').onclick=()=>{S.sort=S.sort=='best'?'new':'best';render()};
+$('sellC').onclick=()=>ask('Sell every unequipped Common?',()=>{sellIds(S.cards.filter(c=>c.r==0).map(c=>c.id));render()});
+$('sellU').onclick=()=>ask('Sell every card that is not equipped?',()=>{sellIds(S.cards.map(c=>c.id));render()});
+
+$('rbGo').onclick=()=>{if(S.money<rbCost())return;ask(`Rebirth? Your money goes to $0, but you keep your cards and slots, can buy 2 more slots, and get ×${fmt(mult()*2)} earnings. Packs will cost 20% more.`,()=>{
+  S.reb++;S.money=0;S.auto=false;
+  const f=document.createElement('div');f.className='flashw';document.body.appendChild(f);setTimeout(()=>f.remove(),1000);
+  save();tab('slots');idleStrip();toast(`Rebirth ${S.reb}! You can now buy up to ${slotCap()} slots.`)})};
+$('reset').onclick=()=>ask('Wipe everything, rebirths too?',()=>{try{localStorage.removeItem('packrush2')}catch(e){}location.reload()});
+
+let askFn=null;
+function ask(t,fn){$('askT').textContent=t;askFn=fn;$('askM').classList.add('on');$('askN').focus()}
+$('askY').onclick=()=>{$('askM').classList.remove('on');askFn&&askFn()};
+$('askN').onclick=()=>$('askM').classList.remove('on');
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,2600)}
+function bumpMoney(){const e=$('money');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+
+function renderTop(){$('money').textContent='$'+fmt(S.money);$('mps').textContent='+$'+fmt(mps())+'/s'}
+function eta(d){const r=mps();if(r<=0)return 'never, equip a card first';const s=d/r;return s<60?Math.ceil(s)+' sec':s<3600?Math.ceil(s/60)+' min':(s/3600).toFixed(1)+' hr'}
+function statusText(){const p=PACKS[S.pack];if(rolling)return 'Rolling… tap the reel to skip.';
+  if(!S.cards.length)return `Press <b>Roll</b> to buy a ${p.n} pack for $${fmt(pp(p))}.`;
+  if(!S.eq.some(Boolean))return 'You have cards but none are equipped. Open <b>Slots</b> and press <b>Equip best cards</b>.';
+  if(S.money>=pp(p))return `You can roll a ${p.n} pack. Your slots make <b>$${fmt(mps())}/s</b>.`;
+  return `You need <b>$${fmt(pp(p)-S.money)}</b> more for a ${p.n} pack. That's about ${eta(pp(p)-S.money)}.`}
+function renderRoll(){
+  const p=PACKS[S.pack];
+  $('go').textContent=rolling?'ROLLING…':`ROLL · $${fmt(pp(p))}`;$('go').disabled=rolling||S.money<pp(p);
+  $('status').innerHTML=statusText();const l=S.spd||0;$('quick').textContent=l>=3?'Roll speed: max':`Faster roll (Lv ${l+1}) · $${fmt(SPDC[l])}`;$('quick').disabled=l<3&&S.money<SPDC[l];
+  $('auto').textContent=S.autoOwn?'Auto roll: '+(S.auto?'on':'off'):`Buy auto roll · $${fmt(AUTOC)}`;$('auto').disabled=!S.autoOwn&&S.money<AUTOC;$('auto').classList.toggle('on',S.auto);
+  const fp=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.pack');const fpi=fp?fp.dataset.p:null;
+  $('packs').innerHTML=PACKS.map((k,i)=>{const t=k.w.reduce((a,b)=>a+b,0);
+    return `<button class="pack ${i==S.pack?'sel':''}" data-p="${i}" aria-pressed="${i==S.pack}" aria-label="${k.n} pack, $${fmt(pp(k))}, cards earn ${k.set} times money" style="--p1:${k.c[0]};--p2:${k.c[1]}" ${S.money<pp(k)&&i!=S.pack?'disabled':''}>
+    <div class="top2"><h3>${k.n}</h3><span class="pr">$${fmt(pp(k))}</span></div><small>Cards earn ×${k.set} money</small>${S.money<pp(k)?`<span class="need">Need $${fmt(pp(k)-S.money)} more</span>`:''}
+    <div class="odds">${k.w.map((w,j)=>`<i style="--k:var(--${R[j].k});width:${w/t*100}%"></i>`).join('')}</div></button>`}).join('');
+  if(fpi!==null){const nb=document.querySelector(`.pack[data-p="${fpi}"]`);nb&&nb.focus()}
+  const t=p.w.reduce((a,b)=>a+b,0);
+  $('odds').innerHTML=p.w.map((w,j)=>w?`<span class="chip" style="--k:var(--${R[j].k})">${R[j].n} ${(w/t*100).toFixed(w/t<.01?2:1)}%</span>`:'').join('')+'<span class="chip" style="--k:#d6202a">PSA 10 3%</span>';
+}
+function renderSlots(){
+  const used=S.eq.filter(Boolean).length;$('slotSum').innerHTML=`${used} of ${slots()} slots filled. Total: <b>$${fmt(mps())}/s</b>.`;
+  $('slots').innerHTML=S.eq.map((id,i)=>{const c=id&&byId(id);
+    return `<div class="slot">${c?cardHTML(c):'<div class="empty">Empty slot<br>Roll or equip a card</div>'}${c?`<div class="row" style="display:flex;gap:6px;width:100%"><button class="small" data-un="${i}">Unequip</button><button class="small" data-lab="${c.id}">Lab</button></div>`:''}</div>`}).join('')+
+    (S.own<slotCap()?`<div class="slot"><div class="empty">Slot ${S.own+1}<br>${slotCap()-S.own} more you can buy</div><button class="small g" id="buySlot" ${S.money<slotCost()?'disabled':''}>Buy slot · $${fmt(slotCost())}</button></div>`:`<div class="slot locked"><div class="empty">Max slots<br>Rebirth to buy 2 more</div></div>`);
+}
+function renderInv(){
+  const cnt=R.map(()=>0);let g10=0;S.cards.forEach(c=>{cnt[c.r]++;if(c.g==10)g10++});
+  $('counts').innerHTML=R.map((r,i)=>`<span class="chip" style="--k:var(--${r.k})">${r.n}: ${cnt[i]}</span>`).join('')+`<span class="chip" style="--k:#d6202a">PSA 10: ${g10}</span>`;
+  const list=[...S.cards].sort(S.sort=='best'?(a,b)=>income(b)-income(a):(a,b)=>b.id-a.id),show=list.slice(0,80);
+  $('inv').innerHTML=show.length?show.map(c=>{const e=isEq(c.id);return `<div class="item">${cardHTML(c,e?'<span class="eqb">EQUIPPED</span>':'')}
+    <div class="row">${e?`<button class="small" data-x="un" data-id="${c.id}">Unequip</button><button class="small" data-x="lab" data-id="${c.id}">Lab</button>`:`<button class="small g" data-x="eq" data-id="${c.id}">Equip</button><button class="small" data-x="lab" data-id="${c.id}">Lab</button><button class="small" data-x="sell" data-id="${c.id}">Sell $${fmt(sellV(c))}</button>`}</div></div>`}).join(''):'<p class="sub">No cards yet. Go roll some.</p>';
+  $('more').textContent=list.length>80?`Showing 80 of ${list.length} cards.`:'';
+  $('sort').textContent=S.sort=='best'?'Sort: best first':'Sort: newest first';
+}
+function renderReb(){
+  const c=rbCost();$('rbN').textContent=S.reb;$('rbS').textContent=slots()+'/'+slotCap();$('rbM').textContent='×'+fmt(mult());
+  $('rbC').textContent='$'+fmt(c);$('rbP').style.width=Math.min(100,S.money/c*100)+'%';
+  $('rbGo').disabled=S.money<c;$('rbNeed').innerHTML=S.money>=c?'<b>You can rebirth now!</b>':`You need <b>$${fmt(c-S.money)}</b> more${mps()>0?` (about ${eta(c-S.money)} at your current rate)`:''}.`;$('rbNext').textContent=`Next: slot limit goes to ${slotCap()+2}, ×${fmt(mult()*2)} earnings, packs ×${(packMult()*1.2).toFixed(2)} price.`;
+}
+function dots(){
+  const better=S.cards.some(c=>!isEq(c.id)&&income(c)>worstSlot().wv);
+  $('dotS').classList.toggle('on',better);$('dotR').classList.toggle('on',S.money>=rbCost());$('dotSs').textContent=better?' (better card available)':'';$('dotRs').textContent=S.money>=rbCost()?' (ready)':'';
+}
+function render(){renderTop();dots();if(S.tab=='roll')renderRoll();if(S.tab=='slots')renderSlots();if(S.tab=='inv')renderInv();if(S.tab=='reb')renderReb()}
+function save(){S.last=Date.now();try{localStorage.setItem('packrush2',JSON.stringify(Object.assign({},S,{auto:false})))}catch(e){}}
+
+const away=Math.min((Date.now()-S.last)/1000,7200);
+if(away>30&&mps()>0){const g=mps()*away;S.money+=g;setTimeout(()=>toast(`Welcome back! Your slots earned $${fmt(g)} while you were gone.`),500)}
+let prev=performance.now(),ui=0,sv=0,fl=0,stT=0;
+function tick(now){
+  const dt=Math.min((now-prev)/1000,1);prev=now;const r=mps();S.money+=r*dt;
+  ui+=dt;if(ui>.15){ui=0;renderTop();$('tabs').inert=!!document.querySelector('.modal.on');dots();if(S.tab=='roll'&&!rolling){const p=PACKS[S.pack];$('go').disabled=S.money<pp(p);stT+=1;if(stT>6){stT=0;renderRoll()}document.querySelectorAll('.pack').forEach((b,i)=>b.disabled=S.money<pp(PACKS[i])&&i!=S.pack)}if(S.tab=='reb')renderReb()}
+  fl+=dt;if(fl>1&&r>0){fl=0;const f=document.createElement('span');f.className='float';f.setAttribute('aria-hidden','true');f.textContent='+$'+fmt(r);document.querySelector('.cash').appendChild(f);setTimeout(()=>f.remove(),1200)}
+  sv+=dt;if(sv>3){sv=0;save()}
+  requestAnimationFrame(tick);
+}
+const hdr=document.querySelector('.top');
+try{const hro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px'));hro.observe(hdr)}catch(e){}
+try{S.auto=false;tab(S.tab||'roll');idleStrip();requestAnimationFrame(tick)}
+catch(err){console.error(err);let tried=false;try{tried=sessionStorage.getItem('prFix')=='1';sessionStorage.setItem('prFix','1')}catch(e){}
+ if(!tried){try{localStorage.setItem('packrush2_backup',localStorage.getItem('packrush2')||'');localStorage.removeItem('packrush2')}catch(e){}location.reload()}
+ else document.querySelector('.wrap').innerHTML='<p class="status">Pack Rush hit an error loading: '+esc(err.message)+'</p>'}
+}
+</script>
+</body>
+</html>
+
