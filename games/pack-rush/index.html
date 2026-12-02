@@ -59,6 +59,9 @@ h2{font-size:28px;margin-bottom:4px}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
 .ghost{background:var(--bg3);font-weight:800;padding:0 16px}
 .ghost.on{background:var(--ok);color:#052}
+.autos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}.autos>span{font-weight:800;margin-right:4px}
+.as{min-height:38px;padding:0 12px;background:var(--bg2);border:2px solid var(--k);font-weight:800;font-size:14px}.as.on{background:var(--k);color:#111}
+.autos small{flex-basis:100%;color:var(--mute);font-size:13px}
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
 .pack{text-align:left;padding:12px;background:linear-gradient(150deg,var(--p1),var(--p2));box-shadow:0 5px 0 #0006;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
 .pack.sel{outline:3px solid #fff;transform:translateY(-3px)}
@@ -185,7 +188,7 @@ h2{font-size:28px;margin-bottom:4px}
     <details class="help" id="help" open>
       <summary>How to play</summary>
       <ul>
-        <li><b>Pick a pack</b> below and press <b>Roll</b>. Each roll costs money and gives you 1 card.</li>
+        <li><b>Tap a pack</b> below to roll it, or press <b>Roll</b> to roll the selected one again. Each roll costs money and gives you 1 card.</li>
         <li><b>Equip</b> your best cards. Only equipped cards make money. You start with <b>1 slot</b> and can buy up to 3.</li>
         <li>Rarer cards make more. Going up from Common: Uncommon, Rare, Epic, Legendary, Mythic, and the ultra-rare <b>GOAT</b> (Jordan, Ruth, Brady).</li>
         <li>Every card gets a <b>PSA grade</b>. The higher the grade, the more it makes:</li>
@@ -201,6 +204,7 @@ h2{font-size:28px;margin-bottom:4px}
       <button class="ghost" id="quick">Faster roll</button>
       <button class="ghost" id="auto">Auto roll: off</button>
     </div>
+    <div class="autos" id="autos"></div>
     <div class="packs" id="packs"></div>
     <div class="chips" id="odds"></div>
   </section>
@@ -471,6 +475,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 let S={money:25,cards:[],eq:[null],own:1,spd:0,autoOwn:false,reb:0,uid:1,pack:0,auto:false,sort:'best',tab:'roll',last:Date.now()};
 try{const s=JSON.parse(localStorage.getItem('packrush2'));if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+if(!Array.isArray(S.as))S.as=[];
 if(!Array.isArray(S.cards))S.cards=[];if(!Array.isArray(S.eq))S.eq=[null];
 if(!(typeof S.money==='number'&&isFinite(S.money)&&S.money>=0))S.money=25;
 if(!PACKS[S.pack])S.pack=0;if(!(S.reb>=0))S.reb=0;if(!(S.spd>=0&&S.spd<=3))S.spd=0;
@@ -537,7 +542,11 @@ function roll(){
   let done=false;
   endFn=()=>{if(done)return;done=true;endFn=null;st.style.transition='none';st.style.transform=`translateX(${target}px)`;
     $('reel').classList.remove('shake');void $('reel').offsetWidth;$('reel').classList.add('shake');
-    rolling=false;S.cards.push(win);show(win);save();render()};
+    rolling=false;
+    const ws=worstSlot();
+    if(S.as.includes(win.r)&&win.mu==null&&win.g<10&&!S.eq.includes(null)&&income(win)<=ws.wv){
+      const v=sellV(win);S.money+=v;bumpMoney();toast(`Auto sold ${R[win.r].n} ${win.nm} for $${fmt(v)}`);save();render();if(S.auto)setTimeout(roll,400);return}
+    S.cards.push(win);show(win);save();render()};
   st.addEventListener('transitionend',endFn,{once:true});
   setTimeout(()=>endFn&&endFn(),dur*1000+200);
 }
@@ -548,7 +557,9 @@ const AUTOC=100000;
 $('quick').onclick=()=>{const l=S.spd||0;if(l>=3)return;const c=SPDC[l];if(S.money<c){toast(`You need $${fmt(c-S.money)} more`);return}S.money-=c;S.spd=l+1;bumpMoney();toast(`Roll speed level ${S.spd}!`);renderRoll()};
 $('auto').onclick=()=>{if(!S.autoOwn){if(S.money<AUTOC){toast(`You need $${fmt(AUTOC-S.money)} more for auto roll`);return}S.money-=AUTOC;S.autoOwn=true;bumpMoney();toast('Auto roll bought! Tap it to turn it on.');renderRoll();return}S.auto=!S.auto;renderRoll();if(S.auto&&!rolling&&!$('reveal').classList.contains('on'))roll()};
 function stopAuto(){if(S.auto){S.auto=false;renderRoll()}}
-$('packs').onclick=e=>{const b=e.target.closest('.pack');if(!b||rolling)return;S.pack=+b.dataset.p;renderRoll();idleStrip()};
+$('autos').onclick=e=>{const b=e.target.closest('[data-as]');if(!b)return;const i=+b.dataset.as;S.as=S.as.includes(i)?S.as.filter(x=>x!==i):[...S.as,i];save();renderAutos()};
+function renderAutos(){$('autos').innerHTML='<span>Auto sell:</span>'+R.slice(0,6).map((r,i)=>{const on=S.as.includes(i);return `<button class="as ${on?'on':''}" data-as="${i}" aria-pressed="${on}" style="--k:var(--${r.k})">${r.n}</button>`}).join('')+'<small>Picked rarities sell right away. It never sells PSA 10s, mutations, or a card better than one in your slots.</small>'}
+$('packs').onclick=e=>{const b=e.target.closest('.pack');if(!b||rolling||$('reveal').classList.contains('on'))return;S.pack=+b.dataset.p;roll()};
 
 function worstSlot(){let wi=-1,wv=Infinity;S.eq.forEach((id,i)=>{const c=id&&byId(id);const v=c?income(c):-1;if(v<wv){wv=v;wi=i}});return{wi,wv}}
 function show(c){
@@ -685,7 +696,7 @@ function tick(now){
 }
 const hdr=document.querySelector('.top');
 try{const hro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px'));hro.observe(hdr)}catch(e){}
-try{S.auto=false;tab(S.tab||'roll');idleStrip();requestAnimationFrame(tick)}
+try{S.auto=false;renderAutos();tab(S.tab||'roll');idleStrip();requestAnimationFrame(tick)}
 catch(err){console.error(err);let tried=false;try{tried=sessionStorage.getItem('prFix')=='1';sessionStorage.setItem('prFix','1')}catch(e){}
  if(!tried){try{localStorage.setItem('packrush2_backup',localStorage.getItem('packrush2')||'');localStorage.removeItem('packrush2')}catch(e){}location.reload()}
  else document.querySelector('.wrap').innerHTML='<p class="status">Pack Rush hit an error loading: '+esc(err.message)+'</p>'}
