@@ -94,8 +94,9 @@ Object.assign(COST,{kitchen:{wood:25,stone:10}});Object.assign(SIZE,{kitchen:[2,
 const RELICS={sun:['Sun Amulet','crops grow 20% faster'],heart:['Iron Heart','+25 max health'],wind:['Wind Charm','walk 10% faster'],fist:['Stone Fist','tools and sword hit 20% harder'],idol:['Golden Idol','+15% coins'],hearth:['Hearthstone','morale drops 15% slower'],hook:['Angler Hook','fish bite faster, bigger catches'],pearl:['Stamina Pearl','+30 max stamina, faster recovery'],mask:['Ancestor Mask','villagers work 10% faster'],opal:['Moon Opal','25% fewer wolves at night'],lamp:['Miner Lantern','brighter light in caves']};
 Object.assign(RES,{stump:{hp:4,y:['wood',1],tool:'axe',min:1,n:'tree stump'}});NEED.stump='You need an axe to remove a stump. Press C to craft one.';
 Object.assign(COST,{stonepath:{stone:1}});LBL.stonepath='Stone path';ICO.stonepath='⬜';DESCB.stonepath='faster than a dirt path, costs stone';
+const STN={merchant:'market',innkeeper:'hotel',bard:'tavern',healer:'bathhouse',teacher:'school',scholar:'library'};
 const NAMES=['Mia','Leo','Ava','Finn','Zoe','Kai','Nora','Max','Ivy','Sam','Luna','Ben','Ruby','Jack'];
-const JOBS={idle:'Idle',lumberjack:'Lumberjack',miner:'Miner',gatherer:'Gatherer',builder:'Builder'},JT={lumberjack:['tree'],miner:['rock','iron'],gatherer:['bush','clay']};Object.assign(JOBS,{farmer:'Farmer',guard:'Guard',fisher:'Fisher',cook:'Cook'});
+const JOBS={idle:'Idle',lumberjack:'Lumberjack',miner:'Miner',gatherer:'Gatherer',builder:'Builder'},JT={lumberjack:['tree'],miner:['rock','iron'],gatherer:['bush','clay']};Object.assign(JOBS,{farmer:'Farmer',guard:'Guard',fisher:'Fisher',cook:'Cook',merchant:'Merchant',innkeeper:'Innkeeper',bard:'Bard',healer:'Healer',teacher:'Teacher',scholar:'Scholar'});
 const SKIN=['#f6cfa0','#e8b88a','#c98f66','#9c6a44','#f1c27d'],HAIR=[0x4a3222,0x1b1b1b,0xd9a441,0x8b3a1e,0xc9c9c9,0xa0522d],SHIRT=[0xef476f,0x06d6a0,0x118ab2,0xf78c6b,0xc77dff,0xe9c46a,0x6a994e],PANT=[0x3d3a66,0x5a4a3a,0x2f4f6f,0x4a4a4a];
 const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7+SEED)*43758.5453;return h-Math.floor(h)},lp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t),pick=a=>a[R()*a.length|0];
 const noise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),u=sm(x-xi),v=sm(y-yi);return lp(lp(hash(xi,yi),hash(xi+1,yi),u),lp(hash(xi,yi+1),hash(xi+1,yi+1),u),v)};
@@ -235,6 +236,12 @@ ctex(o){const k='c'+[o.sh,o.hs,o.sk,o.pc,o.hc,o.bd,o.job].join('_')+'_';for(let 
  else if(J=='pirate'){P(3,1,8,2,'#c0392b');P(10,3,2,2,'#c0392b');P(9,5,3,2,'#1b1b1b')}
  else if(J=='fisher'){P(3,1,8,3,'#2a9d8f');P(2,3,10,1,'#1d6f66')}
  else if(J=='cook'){P(3,0,8,3,'#ffffff');P(2,3,10,1,'#e0e0e0');P(4,-1,6,1,'#ffffff')}
+ else if(J=='merchant'){P(3,1,8,3,'#8e6bbf');P(2,3,10,1,'#6a4a9a')}
+ else if(J=='innkeeper'){P(3,1,8,3,'#c0603a');P(2,3,10,1,'#8e3f22')}
+ else if(J=='bard'){P(3,1,8,3,'#e63946');P(2,3,10,1,'#a82a35');P(9,-1,2,3,'#ffd166')}
+ else if(J=='healer'){P(3,1,8,3,'#ffffff');P(6,1,2,3,'#e63946');P(5,2,4,1,'#e63946')}
+ else if(J=='teacher'){P(2,1,10,2,'#2a4a7a');P(5,0,4,1,'#2a4a7a');P(11,3,1,3,'#ffd166')}
+ else if(J=='scholar'){P(3,1,8,3,'#7a4aa0');P(2,3,10,1,'#563a74')}
  outl(x,P,14,22)});return k}
 mkLook(){return{sh:pick(SHIRT),hs:R()*3|0,sk:pick(SKIN),pc:pick(PANT),hc:pick(HAIR),bd:R()<.3?1:0}}
 mkElder(){const x=this.sx*T+16,y=this.sy*T+16;
@@ -275,7 +282,7 @@ nightFx(na){const me=this.me;if(this.cave){this.dark.setFillStyle(0x1a1f3a,.8);t
 addPlot(tx,ty){const k=KY(tx,ty);if(this.plots.has(k))return;this.plots.set(k,{tx,ty,st:0,pr:0,img:this.add.image(tx*T,ty*T,'plot0').setOrigin(0).setScale(2).setDepth(1.5)})}
 rmPlot(k){const p=this.plots.get(k);if(p){p.img.destroy();this.plots.delete(k)}}
 nearPlot(me){let b=null,bd=44;for(const p of this.plots.values()){const d=Math.hypot(p.tx*T+16-me.x,p.ty*T+16-me.y);if(d<bd){bd=d;b=p}}return b}
-useP(p,by){if(p.st==0){if(this.s.fiber<2){if(!by)this.toast('Seeds cost 2 fiber.');return}this.s.fiber-=2;p.st=1;p.pr=0;p.img.setTexture('plot1')}else if(p.st==3){const a=Math.round(3*(this.compost?1.3:1)*this.bm.yield*(by&&by.lv?1+.15*(by.lv.farmer||0):1));this.s.wheat+=a;this.fl(p.tx*T+16,p.ty*T,'+'+a+' wheat');p.st=0;p.pr=0;p.img.setTexture('plot0')}if(by&&by.xp)this.addXp(by,2);this.hud()}
+useP(p,by){if(p.st==0){if(this.s.wheat>=1)this.s.wheat--;else if(this.s.fiber>=2)this.s.fiber-=2;else{if(!by)this.toast('Seeds cost 1 wheat or 2 fiber.');return}p.st=1;p.pr=0;p.img.setTexture('plot1')}else if(p.st==3){const a=Math.round(3*(this.compost?1.3:1)*this.bm.yield*(by&&by.lv?1+.15*(by.lv.farmer||0):1));this.s.wheat+=a;this.fl(p.tx*T+16,p.ty*T,'+'+a+' wheat');p.st=0;p.pr=0;p.img.setTexture('plot0')}if(by&&by.xp)this.addXp(by,2);this.hud()}
 grow(){const r=SEASONS[this.season()][2]*(this.wxr=='rain'?1.4:1)*(this.golden?1.4:1)*(this.relics.has('sun')?1.2:1)/20;if(!r)return;for(const p of this.plots.values())if(p.st==1||p.st==2){p.pr+=r;if(p.pr>=1){p.pr=0;p.st++;p.img.setTexture('plot'+p.st)}}}
 meals(){const n=this.vs.length;if(!n)return;let need=n,rich=0;const use=(k,per)=>{while(need>0&&this.s[k]>0){this.s[k]--;need-=per;if(k=='meal')rich=1}};use('meal',2);use('fish',1);use('wheat',1);
  if(need<=0){this.vs.forEach(v=>v.morale=Math.min(100,v.morale+(rich?10:6)));this.toast('Villagers ate breakfast and feel '+(rich?'wonderful':'great')+'.')}else{this.vs.forEach(v=>v.morale=Math.max(1,v.morale-4));this.toast('Not enough food for breakfast! Grow wheat, catch fish and cook meals.')}}
@@ -369,7 +376,7 @@ addXp(v,n){const j=v.job;if(!j||j=='idle')return;v.xp[j]=(v.xp[j]||0)+n;const L=
 renderVl(){const b=$('vl');b.innerHTML='<h3>Villagers ('+this.vs.length+')</h3>';
  if(!this.vs.length)b.innerHTML+='<p>No villagers yet. Build a house and wait for a boat.</p>';
  else{const bar=document.createElement('div');bar.innerHTML='<small>Assign every idle villager:</small><br>';bar.style.marginBottom='6px';
-  for(const k of['lumberjack','miner','gatherer','farmer','fisher','cook','guard','builder']){const x=document.createElement('button');x.style.cssText='display:inline-block;width:auto;margin:2px;font-size:12px';x.textContent=JOBS[k];x.onclick=()=>{for(const v of this.vs)if(v.job=='idle'){v.job=k;v.res=null;v.k=this.vk(v)}this.renderVl()};bar.appendChild(x)}
+  for(const k of['lumberjack','miner','gatherer','farmer','fisher','cook','guard','builder','merchant','innkeeper','bard','healer','teacher','scholar']){const x=document.createElement('button');x.style.cssText='display:inline-block;width:auto;margin:2px;font-size:12px';x.textContent=JOBS[k];x.onclick=()=>{for(const v of this.vs)if(v.job=='idle'){v.job=k;v.res=null;v.k=this.vk(v)}this.renderVl()};bar.appendChild(x)}
   b.appendChild(bar);
   for(const v of this.vs){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin:3px 0;font-size:13px';
    row.innerHTML='<span style="width:80px">'+(v.job=='idle'?'⚠ ':'')+'<b>'+v.name+'</b></span><span style="width:70px;font-size:11px">'+v.p[0]+'</span><span style="width:46px">😊'+Math.round(v.morale)+'</span>';
@@ -426,7 +433,7 @@ sqDone(v){const q=v.sq;if(q.t=='fetch')this.s[q.res]-=q.n;if(q.t=='lost'&&this.l
 pickLost(){this.lost.have=1;this.lost.img.setVisible(false);sfx('coin');this.toast('You found the locket! Bring it back to the villager.')}
 get maxhp(){return 100+(this.relics.has('heart')?25:0)}
 get staMax(){return 100+(this.relics.has('pearl')?30:0)}
-survive(){this.hunger=Math.max(0,this.hunger-.3*this.DF().dec);if(this.hunger<25&&!this.hw){this.hw=1;this.toast('You are getting hungry. Eat something (Q).')}if(this.hunger>40)this.hw=0;
+survive(){this.hunger=Math.max(0,this.hunger-.2*this.DF().dec);if(this.hunger<25&&!this.hw){this.hw=1;this.toast('You are getting hungry. Eat something (Q).')}if(this.hunger>40)this.hw=0;
  if(this.hunger<=0){this.hp-=2;this.starveT-=1;if(this.starveT<=0){this.starveT=15;this.toast('You are starving! Eat something (Q).')}this.cameras.main.shake(80,.002);if(this.hp<=0)this.faint()}}
 eat(){if(this.s.meal>0){this.s.meal--;this.hunger=Math.min(100,this.hunger+45);this.hp=Math.min(this.maxhp,this.hp+5);this.fl(this.me.x,this.me.y-36,'Yum! +45 food')}
  else if(this.s.fish>0){this.s.fish--;this.hunger=Math.min(100,this.hunger+10);this.fl(this.me.x,this.me.y-36,'+10 food')}
@@ -449,7 +456,7 @@ spawnKid(a,b){const home=a.home&&a.home.occ.length<a.home.beds?a.home:this.bed()
  v.k=this.vk(v);v.sp=this.add.image(d.x,d.y,v.k+'0').setOrigin(.5,.95).setScale(1.5);v.lb.setText(v.name);home.occ.push(v);this.vs.push(v);this.fxp(d.x,d.y-20,12,0xffd1e0,50,1,3,-30);this.toast('A baby was born to '+a.name+' and '+b.name+'!');this.lbls();this.hud()}
 tileOk(tx,ty){const k=KY(tx,ty);return!this.tm.has(k)&&!this.paths.has(k)&&!this.plots.has(k)&&!this.decos.has(k)&&!this.isPlaza(tx,ty)}
 tileFree(tx,ty){return this.tileOk(tx,ty)&&!this.rt.has(KY(tx,ty))}
-makeStump(tx,ty){const st=this.addRes('stump',tx,ty);this.time.delayedCall(rr(80000,120000),()=>{const k=KY(tx,ty);if(this.rt.get(k)===st&&this.tileOk(tx,ty)){this.rt.delete(k);this.rs.splice(this.rs.indexOf(st),1);st.img.destroy();this.addRes('tree',tx,ty);this.fxp(tx*T+16,ty*T+10,8,0x5fae3f,40,.8,2,-20)}})}
+makeStump(tx,ty){const st=this.addRes('stump',tx,ty);this.time.delayedCall(rr(80000,120000),()=>{const k=KY(tx,ty);if(this.rt.get(k)===st&&this.tileOk(tx,ty)){this.rt.delete(k);this.rs.splice(this.rs.indexOf(st),1);st.dead=1;st.img.destroy();this.addRes('tree',tx,ty);this.fxp(tx*T+16,ty*T+10,8,0x5fae3f,40,.8,2,-20)}})}
 lineClear(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/10);for(let i=1;i<=n;i++){const t=i/n;if(!this.canStand(x0+(x1-x0)*t,y0+(y1-y0)*t,6))return false}return true}
 findPath(x0,y0,x1,y1){const sx=x0/T|0,sy=y0/T|0,gx=x1/T|0,gy=y1/T|0;if(sx==gx&&sy==gy)return[];
  const ok=(x,y)=>this.h(x,y)>=.41&&!this.tm.has(KY(x,y))&&!this.rt.has(KY(x,y));
@@ -478,13 +485,13 @@ populate(){const{SX,SY}=this;
 addRes(t,x,y){const px=x*T+16,py=y*T+30,k=t=='tree'?(R()<.25?'pine':R()<.3?'oak2':'oak'):t,img=this.add.image(px,py,k).setOrigin(.5,1).setScale(2).setFlipX(R()<.5).setDepth(py);
  if(t=='tree')img.setTint([0xffffff,0xf4ffd8,0xffa860,0xdbe8f5][this.season()]);const r={type:t,tx:x,ty:y,x:px,y:py-12,hp:RES[t].hp,img};this.rs.push(r);this.rt.set(KY(x,y),r);return r}
 canWork(t){const D=RES[t];return!D.tool||this.tl[D.tool]>=D.min}
-killRes(r,by){r.img.destroy();this.rs.splice(this.rs.indexOf(r),1);this.rt.delete(KY(r.tx,r.ty));
+killRes(r,by){if(r.dead)return;r.dead=1;r.img.destroy();const ri=this.rs.indexOf(r);if(ri>=0)this.rs.splice(ri,1);if(this.rt.get(KY(r.tx,r.ty))===r)this.rt.delete(KY(r.tx,r.ty));
  const[n,b]=RES[r.type].y,a=Math.round(b*(1+.25*this.sk.haul)*this.bm.yield*(by&&by.lv?1+.15*(by.lv[by.job]||0):1));this.s[n]+=a;this.fl(r.x,r.y-30,'+'+a+' '+n);
  if(!by&&++this.s.gath%60==0){this.s.pts++;this.toast('+1 skill point for all your hard work!')}
  if(!r.cave){if(r.type=='tree')this.makeStump(r.tx,r.ty);else if(r.type!='stump')this.time.delayedCall(60000,()=>{if(this.tileFree(r.tx,r.ty))this.addRes(r.type,r.tx,r.ty)})}this.hud()}
-hit(r,by){const D=RES[r.type],L=D.tool?this.tl[D.tool]:1;
+hit(r,by){if(r.dead)return 0;const D=RES[r.type],L=D.tool?this.tl[D.tool]:1;
  if(D.tool&&L<D.min){if(!by&&this.cd<=0){this.toast(NEED[r.type]);this.cd=1.5}return 0}
- if(!by){if(this.sta<2){if(this.cd<=0){this.toast('You are too tired. Rest or eat something (Q).');this.cd=1.2}return 0}this.sta-=2}
+ if(!by){if(this.sta<1.5){if(this.cd<=0){this.toast('You are too tired. Rest a moment or eat something (Q).');this.cd=1.2}return 0}this.sta-=1.5}
  let d=D.tool?TP[D.tool][L]:1;if(by)d=2+.4*(L-1);else if(r.type=='tree')d*=1+.6*this.sk.chop;else if(r.type=='rock'||r.type=='iron')d*=1+.6*this.sk.mine;
  if(!by){d*=this.bm.work*(this.relics.has('fist')?1.2:1);sfx(r.type=='tree'||r.type=='stump'?'chop':r.type=='bush'?'bush':'mine')}if(!by&&this.cave&&this.DF().en&&R()<.07)this.ambush();r.hp-=d;this.fxp(r.x,r.y-6,4,r.type=='tree'?0x8a5a30:r.type=='bush'?0x5fae3f:0xb0b6bd,45,.45,2,220);this.tweens.add({targets:r.img,angle:{from:-4,to:4},duration:60,yoyo:true,repeat:1,onComplete:()=>r.img.setAngle(0)});if(by&&by.xp)this.addXp(by,2);if(r.hp<=0)this.killRes(r,by);return 1}
 fl(x,y,m){const t=this.add.text(x,y,m,{fontFamily:FONT,fontSize:'16px',color:'#fff',stroke:'#3a2410',strokeThickness:4}).setOrigin(.5).setDepth(99999);this.tweens.add({targets:t,y:y-30,alpha:0,duration:1000,onComplete:()=>t.destroy()})}
@@ -555,13 +562,15 @@ spawnV(){const home=this.bed();if(!home)return;const d=this.dock;let x=d.x*T+16,
  v.k=this.vk(v);v.sp=this.add.image(x,y,v.k+'0').setOrigin(.5,.94).setScale(2);v.lb.setText(v.name);home.occ.push(v);this.vs.push(v);this.toast(v.name+' arrived and moved in! Click them to give a job.');this.lbls();this.hud()}
 jobMenu(v){const j=$('jobs');j.innerHTML='<b>'+v.name+'</b> · morale '+Math.round(v.morale)+'<br><small>'+v.p[0]+' · likes '+LBL[v.p[1]]+' · dislikes '+LBL[v.p[2]]+(v.pal?' · friend: '+v.pal:'')+(v.sp2?' · married to '+v.sp2:'')+(v.kid?' · child':'')+(v.job!='idle'?' · '+JOBS[v.job]+' Lv'+(v.lv[v.job]||0):'')+'</small><br>';
  if(v.sq){const q=v.sq,ok=this.sqOK(v),d=document.createElement('div');d.innerHTML='<b>📜 Request:</b> '+q.txt+' <small>('+this.sqProg(v)+')</small>';d.style.cssText='font-size:12px;margin:4px 0';j.appendChild(d);if(q.t!='deliver'){const b=document.createElement('button');b.textContent='Turn in (+'+q.coins+' coins)';b.disabled=!ok;b.onclick=()=>{this.sqDone(v);this.jobMenu(v)};j.appendChild(b)}}
- if(!v.kid)for(const k in JOBS){const b=document.createElement('button');b.textContent=(v.job==k?'✔ ':'')+JOBS[k];b.onclick=()=>{v.job=k;v.res=null;v.k=this.vk(v);const miss=(JT[k]&&!JT[k].some(t=>this.canWork(t)))||(k=='guard'&&!this.tl.sword)||(k=='farmer'&&!this.plots.size)||(k=='fisher'&&!this.tl.rod)||(k=='cook'&&!this.has('kitchen'));if(miss)this.toast(v.name+' needs the right tool first. Press C to craft it.');this.jobMenu(v)};j.appendChild(b)}
+ if(!v.kid)for(const k in JOBS){const b=document.createElement('button');b.textContent=(v.job==k?'✔ ':'')+JOBS[k];b.onclick=()=>{v.job=k;v.res=null;v.k=this.vk(v);const miss=(JT[k]&&!JT[k].some(t=>this.canWork(t)))||(k=='guard'&&!this.tl.sword)||(k=='farmer'&&!this.plots.size)||(k=='fisher'&&!this.tl.rod)||(k=='cook'&&!this.has('kitchen'))||(STN[k]&&!this.has(STN[k]));if(miss)this.toast(v.name+' needs the right tool first. Press C to craft it.');this.jobMenu(v)};j.appendChild(b)}
  [['spd','Walk speed','Train speed'],['wk','Work speed','Train work']].forEach(([f,n,l])=>{const lv=v[f],c=Math.round(30*(lv+1)*(this.has('school')?.7:1)),b=document.createElement('button');b.textContent=l+' Lv'+lv+(lv<5?' · '+c+'🪙':' MAX');b.disabled=lv>=5||this.s.coins<c;b.onclick=()=>{this.s.coins-=c;v[f]++;this.hud();this.jobMenu(v)};j.appendChild(b)});
  const tk=document.createElement('button');tk.textContent='Talk (+morale once a day)';tk.onclick=()=>{this.chat(v);j.style.display='none'};j.appendChild(tk);
  const x=document.createElement('button');x.textContent='Close';x.onclick=()=>j.style.display='none';j.appendChild(x)}
 boat(){this.boatAt=1;this.toast('A boat is arriving at the dock (see the minimap)');const d=this.dock,bx=d.x*T+16+d.dx*T*2,by=d.y*T+16+d.dy*T*2,b=this.add.image(bx+d.dx*T*9,by+d.dy*T*9,'boat').setScale(2).setDepth(2);
  this.tweens.add({targets:b,x:bx,y:by,duration:2800,ease:'Sine.easeOut',onComplete:()=>{this.spawnV();this.time.delayedCall(1500,()=>this.tweens.add({targets:b,x:b.x+d.dx*T*9,y:b.y+d.dy*T*9,duration:2800,onComplete:()=>{b.destroy();this.boatAt=0}}))}})}
-nearest(v,types){let b=null,bd=1e9;for(const r of this.rs)if(types.includes(r.type)&&!r.cave&&this.canWork(r.type)){const d=Math.hypot(r.x-v.x,r.y-v.y);if(d<bd){bd=d;b=r}}return b}
+nearest(v,types){let b=null,bd=1e9;const hd=this.door(v.home);for(const r of this.rs)if(types.includes(r.type)&&!r.cave&&!r.dead&&this.canWork(r.type)&&!(v.bad&&v.bad.has(KY(r.tx,r.ty)))&&Math.hypot(r.x-hd.x,r.y-hd.y)<700){const d=Math.hypot(r.x-v.x,r.y-v.y);if(d<bd){bd=d;b=r}}return b}
+spotNear(b){const cx=(b.tx+b.w/2)*T,cy=(b.ty+b.h/2)*T;for(const[dx,dy]of[[0,1],[1,1],[-1,1],[0,-1],[1,0],[-1,0],[1,-1],[-1,-1]]){const x=cx+dx*(b.w*16+20),y=cy+dy*(b.h*16+20);if(this.canStand(x,y,7))return{x,y}}return{x:cx,y:(b.ty+b.h)*T+16}}
+nearBld(v,t){let b=null,bd=1e9;for(const o of this.bl)if(o.type==t&&o.done){const d=Math.hypot((o.tx+o.w/2)*T-v.x,(o.ty+o.h/2)*T-v.y);if(d<bd){bd=d;b=o}}return b}
 startFest(){this.fest.on=1;this.fest.left=45;const{SX,SY}=this;[['goods',-3,0xe76f51,'GOODS'],['lib',-1,0x457b9d,'LIBRARY'],['food',1,0xf4a261,'FOOD'],['arch',3,0x9b5de5,'ARCHITECT']].forEach(([ty,o,col,nm])=>{
   const tx=SX+o,ty2=SY-3,x=tx*T,y=ty2*T,g=this.add.graphics().setDepth(y+T);g.fillStyle(0x6b4423).fillRect(x-8,y+10,48,22);g.fillStyle(0x8d5a2b).fillRect(x-8,y+10,48,4);for(let i=0;i<6;i++)g.fillStyle(i%2?0xffffff:col).fillRect(x-8+i*8,y-8,8,18);g.fillStyle(0,.2).fillRect(x-8,y+10,48,3);
   const lb=this.add.text(x+16,y-12,nm,{fontFamily:FONT,fontSize:'12px',color:'#fff',stroke:'#3a2410',strokeThickness:4}).setOrigin(.5,1).setDepth(99998);this.stands.push({ty,tx,ty2,g,lb});this.tm.set(KY(tx,ty2),{type:'stand'})});
@@ -579,9 +588,17 @@ tick(){if(!this.started)return;if(++this.wxT>=100){this.wxT=0;this.pickWeather()
  const boost=Math.min(4.5,this.bl.filter(b=>b.done).reduce((a,b)=>a+(({arcade:.7,tavern:1.2,garden:.5,bathhouse:1.5,fountain:.8})[b.type]||0)+(b.lvl>=3?.3:0),0)),lh=this.has('lighthouse');
  const d=-(.5-.06*this.sk.charm)*this.DF().dec/this.bm.joy*(this.relics.has('hearth')?.85:1)+boost+Math.min(1.5,this.decoSum())+(this.fest.on?1:0)-(this.storm.on&&!lh?1.2:0)-(this.season()==3&&!(this.has('tavern')||this.has('bathhouse')||this.warm)?.25:0);
  for(const v of[...this.vs]){if(!v.home){const h=this.bed();if(h){h.occ.push(v);v.home=h}}
-  v.lb.setText(v.name+(v.job=='idle'?' (idle)':'')+(v.sq?' !':''));v.morale=Math.min(100,v.morale+d-(v.home?0:.4)+(this.has(v.p[1])?.5:0)-(this.has(v.p[2])?.35:0)+(v.pal?.4:0));
+  v.lb.setText(v.name+(v.job=='idle'?' (idle)':v.st?' · '+v.st:'')+(v.sq?' !':''));v.morale=Math.min(100,v.morale+d-(v.home?0:.4)+(this.has(v.p[1])?.5:0)-(this.has(v.p[2])?.35:0)+(v.pal?.4:0));
   if(v.morale<=0){if(v.sq&&v.sq.t=='lost'&&this.lost){this.lost.img.destroy();this.lost=null}if(this.parcel&&this.parcel.v===v)this.parcel=null;if(v.home)v.home.occ.splice(v.home.occ.indexOf(v),1);this.vs.splice(this.vs.indexOf(v),1);v.sp.destroy();v.g.destroy();v.lb.destroy();this.toast(v.name+' left the island. Morale hit zero.');continue}
   if(v.morale<20&&!v.warn){v.warn=true;this.toast(v.name+' is thinking of leaving. Build an arcade, tavern, or garden!')}if(v.morale>35)v.warn=false}
+ for(const v of this.vs){if(!v.at||this.isNight())continue;const j=v.job,lv=1+.1*(v.lv[j]||0);
+  if(j=='merchant'){if(R()<.5*lv)this.s.coins++;if(this.s.fish>15){this.s.fish-=5;this.s.coins+=20;this.fl(v.x,v.y-30,'+20 coins')}if(this.s.wheat>30){this.s.wheat-=5;this.s.coins+=15;this.fl(v.x,v.y-30,'+15 coins')}}
+  else if(j=='innkeeper'){if(R()<.5*lv)this.s.coins++}
+  else if(j=='bard'){for(const o of this.vs)o.morale=Math.min(100,o.morale+.6*lv)}
+  else if(j=='healer'){if(Math.hypot(v.x-this.me.x,v.y-this.me.y)<260)this.hp=Math.min(this.maxhp,this.hp+1.2*lv);for(const o of this.vs)o.morale=Math.min(100,o.morale+.2*lv)}
+  else if(j=='teacher'){if(R()<.15)for(const o of this.vs)if(o!==v&&o.job!='idle'&&!o.kid)this.addXp(o,1)}
+  else if(j=='scholar'){this.scT=(this.scT||0)+1;if(this.scT>=240){this.scT=0;this.s.pts++;this.toast('The scholar finished research: +1 skill point!')}}
+  this.addXp(v,.3)}
  if(++this.coinC>=6){this.coinC=0;const n=this.vs.length+this.bl.filter(b=>b.type=='hotel'&&b.done).reduce((a,b)=>a+b.occ.length*2,0)+this.cnt('market')*4+this.cnt('windmill')*2,y=this.bm.yield;this.s.coins+=Math.round(n*(1+.25*this.sk.trade)*this.bm.joy*(this.relics.has('idol')?1.15:1));this.s.wood+=Math.round(2*this.cnt('sawmill')*y);this.s.stone+=Math.round(2*this.cnt('quarry')*y);this.s.fiber+=Math.round(2*this.cnt('windmill')*y)}
  this.lbls();this.hud();if(this.shop)this.renderShop()}
 togP(id){['sk','craft','vl'].forEach(i=>{if(i!=id)$(i).style.display='none'});const e=$(id);if(e.style.display=='block'){e.style.display='none';return}id=='sk'?this.renderSk():id=='vl'?this.renderVl():this.renderCraft();e.style.display='block'}
@@ -621,7 +638,7 @@ update(time,dt){const s=Math.min(dt,50)/1000,K=this.K,me=this.me,cam=this.camera
  {const nt=this.isNight();if(nt&&!this.wasNight)this.nightStart();if(!nt&&this.wasNight)this.dawnStart();this.wasNight=nt}
  let mv=0;if(!this.shop&&!this.talk){const dx=(K.D.isDown||K.RIGHT.isDown?1:0)-(K.A.isDown||K.LEFT.isDown?1:0),dy=(K.S.isDown||K.DOWN.isDown?1:0)-(K.W.isDown||K.UP.isDown?1:0);
   if(dx||dy){const l=Math.hypot(dx,dy),sprint=K.SHIFT.isDown&&this.sta>5&&!this.boating,sp=60*(1+.12*this.sk.speed)*this.bm.spd*(this.warm?1.1:1)*(this.relics.has('wind')?1.1:1)*(sprint?1.5:1)*(this.sta<=0?.7:1)*s;if(sprint)this.sta-=9*s;this.face={x:dx/l,y:dy/l};mv=this.boating?this.sail(me,dx/l*sp*1.4,dy/l*sp*1.4):this.move(me,dx/l*sp,dy/l*sp,9);if(dx)this.pl.setFlipX(dx<0)}}
- this.cd-=s;this.atk-=s;this.sta=Math.max(0,Math.min(this.staMax,this.sta+s*(mv?2.5:6)*(this.hunger>25?1:.5)*(this.hunger<=0?0:1)*(this.relics.has('pearl')?1.2:1)));$('hgb').style.width=this.hunger+'%';$('stb').style.width=(this.sta/this.staMax*100)+'%';let st=null;for(const q of [...this.stands,...this.shops])if(Math.hypot(q.tx*T+16-me.x,q.ty2*T+16-me.y)<64)st=q;
+ this.cd-=s;this.atk-=s;this.sta=Math.max(0,Math.min(this.staMax,this.sta+s*(mv?3:7)*(this.hunger>25?1:this.hunger>0?.6:.3)*(this.relics.has('pearl')?1.2:1)));$('hgb').style.width=this.hunger+'%';$('stb').style.width=(this.sta/this.staMax*100)+'%';let st=null;for(const q of [...this.stands,...this.shops])if(Math.hypot(q.tx*T+16-me.x,q.ty2*T+16-me.y)<64)st=q;
  let rs=null,bd=56;for(const r of this.rs){const d=Math.hypot(r.x-me.x,r.y-me.y);if(d<bd){bd=d;rs=r}}
  const cv=this.cave,ne=!cv&&Math.hypot(this.ex-me.x,this.ey-me.y)<85,nn=!cv&&this.npcs.find(n=>Math.hypot(n.x-me.x,n.y-me.y)<60),pt=!cv&&this.nearPlot(me),kn=!cv&&this.bl.find(b=>b.type=='kitchen'&&b.done&&Math.hypot((b.tx+b.w/2)*T-me.x,(b.ty+b.h/2)*T-me.y)<70),sh=!cv&&this.ship&&Math.hypot(this.dock.x*T+16-me.x,this.dock.y*T+16-me.y)<80,wt=!cv&&!this.boating&&this.tl.rod>=1&&!this.fish&&!rs&&this.waterSpot(me),
  cvn=cv?Math.hypot(cv.ex-me.x,cv.ey-me.y)<60:(!this.boating&&Math.hypot(this.cvEnt.x-me.x,this.cvEnt.y-14-me.y)<62),chn=cv&&cv.chests.find(c=>!c.open&&Math.hypot(c.x-me.x,c.y-me.y)<44),dn=cv&&cv.dp<3&&Math.hypot(cv.dx-me.x,cv.dy-me.y)<60,
@@ -647,27 +664,32 @@ update(time,dt){const s=Math.min(dt,50)/1000,K=this.K,me=this.me,cam=this.camera
   else if(t=='upgrade'||t=='demolish'||(t=='move'&&!this.carry)){const a=this.tm.get(k);ok=!!a&&a.beds!==undefined&&a.done}else ok=this.canPlace(tx,ty,sz[0],sz[1]);
   const c=ok?0x7ae582:0xef476f;cg.fillStyle(c,.4).fillRect(tx*T,ty*T,sz[0]*T,sz[1]*T);cg.lineStyle(2,c,1).strokeRect(tx*T,ty*T,sz[0]*T,sz[1]*T)}
  let m='';if(this.mode)m='Build mode: '+LBL[this.tool]+(DESCB[this.tool]?' ('+DESCB[this.tool]+')':'')+(DRAG.includes(this.tool)?' · click or drag':' · click to place')+(SIZE[this.tool]&&SIZE[this.tool][0]!=SIZE[this.tool][1]?' · R rotates':'')+' · B or Esc to exit';
- else if(!this.shop&&!this.talk){if(this.fish)m=this.fish.bite?'Press E NOW to reel in!':'Waiting for a bite...';else if(ne)m='Press E: talk to Old Man Orrin';else if(nn)m='Press E: talk to '+nn.name;else if(kn)m='Press E: cook at the kitchen';else if(sh)m='Press E: trade with the merchant ship';else if(dn)m='Press E: descend deeper (level '+(this.cdepth+1)+')';else if(cvn)m=cv?'Press E: leave the cave':'Press E: enter the cave';else if(chn)m='Press E: open the chest';else if(lo)m='Press E: pick up the locket';else if(sc)m=sc.type=='dig'?'Press E: dig here':'Press E: explore the ruins';else if(st)m='Press E: browse '+SHOP[st.ty][0];else if(wt)m='Press E: cast your fishing line';else if(pt)m=pt.st==0?'Press E: plant wheat (2 fiber)':pt.st==3?'Press E: harvest wheat':'The wheat is growing...';else if(this.boating)m='Sailing. Press F at a shore to land';else if(rs){const D=RES[rs.type];m=this.canWork(rs.type)?'Hold E: gather '+D.n:'Needs a '+(D.min>1?LV[D.min]:'')+TOOLN[D.tool].toLowerCase()+' (press C to craft)'}else if(this.isNight())m='Night: stand near a house and press Z to sleep until morning'}
+ else if(!this.shop&&!this.talk){if(this.fish)m=this.fish.bite?'Press E NOW to reel in!':'Waiting for a bite...';else if(ne)m='Press E: talk to Old Man Orrin';else if(nn)m='Press E: talk to '+nn.name;else if(kn)m='Press E: cook at the kitchen';else if(sh)m='Press E: trade with the merchant ship';else if(dn)m='Press E: descend deeper (level '+(this.cdepth+1)+')';else if(cvn)m=cv?'Press E: leave the cave':'Press E: enter the cave';else if(chn)m='Press E: open the chest';else if(lo)m='Press E: pick up the locket';else if(sc)m=sc.type=='dig'?'Press E: dig here':'Press E: explore the ruins';else if(st)m='Press E: browse '+SHOP[st.ty][0];else if(wt)m='Press E: cast your fishing line';else if(pt)m=pt.st==0?'Press E: plant wheat (1 wheat or 2 fiber)':pt.st==3?'Press E: harvest wheat':'The wheat is growing...';else if(this.boating)m='Sailing. Press F at a shore to land';else if(rs){const D=RES[rs.type];m=this.canWork(rs.type)?'Hold E: gather '+D.n:'Needs a '+(D.min>1?LV[D.min]:'')+TOOLN[D.tool].toLowerCase()+' (press C to craft)'}else if(this.isNight())m='Night: stand near a house and press Z to sleep until morning'}
  const pr=$('pr');if(pr.textContent!==m){pr.textContent=m;pr.style.display=m?'block':'none'}}
 vupdate(s,time){const night=this.isNight();
- for(const v of this.vs){v.t0+=s;v.timer-=s;
+ for(const v of this.vs){v.t0+=s;v.timer-=s;v.wasAt=v.at;v.at=false;
   if(night&&v.home){v.target=this.door(v.home);v.res=null;if(Math.hypot(v.x-v.target.x,v.y-v.target.y)<18)v.in=true}else v.in=false;
   v.sp.setVisible(!v.in);v.lb.setVisible(!v.in);v.g.setVisible(!v.in);if(v.in)continue;
-  if(v.t0>3){v.t0=0;if(Math.hypot(v.x-v.lx,v.y-v.ly)<4&&v.job!='idle'){v.res=null;v.spot=null;v.path=null;v.timer=0}v.lx=v.x;v.ly=v.y}
+  if(v.t0>3){v.t0=0;if(Math.hypot(v.x-v.lx,v.y-v.ly)<4&&v.job!='idle'&&!(v.w>.2)&&!v.wasAt){if(v.res){v.bad=v.bad||new Set();v.bad.add(KY(v.res.tx,v.res.ty));if(v.bad.size>8)v.bad.clear()}v.res=null;v.spot=null;v.path=null;v.timer=0}v.lx=v.x;v.ly=v.y}
   let stop=6,j=v.kid?'idle':v.job;
   if(!night){
-   if(JT[j]){if((!v.res||!this.rt.has(KY(v.res.tx,v.res.ty)))&&v.timer<=0){v.res=this.nearest(v,JT[j]);v.timer=1.5}
-    if(v.res&&this.rt.has(KY(v.res.tx,v.res.ty))){v.target={x:v.res.x,y:v.res.y+10};stop=36;if(Math.hypot(v.x-v.res.x,v.y-v.res.y-10)<46){v.w+=s;if(v.w>5/((1+.25*v.wk)*this.wmul()*(1+.12*(v.lv[j]||0)))){v.w=0;this.hit(v.res,v)}}}else v.res=null}
-   else if(j=='fisher'){if(this.tl.rod>=1&&this.shore.length){if(!v.spot){let bd=1e9;for(const k of this.shore){const x0=k%W,y0=k/W|0;if(this.rt.has(KY(x0,y0))||this.tm.has(KY(x0,y0)))continue;const x=x0*T+16,y=y0*T+16,d=Math.hypot(x-v.x,y-v.y);if(d<bd){bd=d;v.spot={x,y}}}}
+   if(JT[j]){if(v.res&&(v.res.dead||this.rt.get(KY(v.res.tx,v.res.ty))!==v.res)){v.res=null;v.timer=0}if(!v.res&&v.timer<=0){v.res=this.nearest(v,JT[j]);v.timer=1.5}
+    if(v.res){v.target={x:v.res.x,y:v.res.y+10};stop=36;v.st='heading out';if(Math.hypot(v.x-v.res.x,v.y-v.res.y-10)<46){v.w+=s;v.st='working';if(v.w>5/((1+.25*v.wk)*this.wmul()*(1+.12*(v.lv[j]||0)))){v.w=0;this.hit(v.res,v)}}}else{v.res=null;v.st='no work nearby'}}
+   else if(STN[j]){const b=this.nearBld(v,STN[j]);if(b){v.chase=1;v.target=this.spotNear(b);stop=14;if(Math.hypot(v.target.x-v.x,v.target.y-v.y)<44){v.at=true;v.st='working'}else v.st='walking to work'}else{v.st='needs a '+LBL[STN[j]];if(v.chase){v.chase=0;v.target=null;v.timer=0}}}
+   else if(j=='fisher'){if(this.tl.rod>=1&&this.shore.length){if(!v.spot){let bd=1e9;const hd=this.door(v.home);for(const k of this.shore){const x0=k%W,y0=k/W|0;if(this.rt.has(KY(x0,y0))||this.tm.has(KY(x0,y0)))continue;const x=x0*T+16,y=y0*T+16,d=Math.hypot(x-v.x,y-v.y);if(d<bd&&Math.hypot(x-hd.x,y-hd.y)<900){bd=d;v.spot={x,y}}}}
     if(v.spot){v.chase=1;v.target=v.spot;stop=10;if(Math.hypot(v.spot.x-v.x,v.spot.y-v.y)<26){v.w+=s;if(v.w>6/((1+.25*v.wk)*this.wmul()*(1+.12*(v.lv.fisher||0)))){v.w=0;const n=1+(R()<.25?1:0);this.s.fish+=n;this.fl(v.x,v.y-30,'+'+n+' fish');this.addXp(v,2);this.hud()}}}}else if(v.chase){v.chase=0;v.target=null;v.timer=0}}
-   else if(j=='cook'){const k=this.bl.find(b=>b.type=='kitchen'&&b.done);if(k&&(this.s.wheat>=3||this.s.fish>=1)){v.chase=1;v.target={x:(k.tx+k.w/2)*T,y:(k.ty+k.h)*T+16};stop=12;if(Math.hypot(v.target.x-v.x,v.target.y-v.y)<34){v.w+=s;if(v.w>5/((1+.25*v.wk)*this.wmul()*(1+.12*(v.lv.cook||0)))){v.w=0;if(this.s.fish>=1){this.s.fish--;this.s.meal++}else{this.s.wheat-=3;this.s.meal+=2}this.fl(v.x,v.y-30,'+meal');this.addXp(v,2);this.hud()}}}else if(v.chase){v.chase=0;v.target=null;v.timer=0}}
-   else if(j=='farmer'){let b=null,bd=1e9;for(const p of this.plots.values())if(p.st==3||(p.st==0&&this.s.fiber>=2)){const d=Math.hypot(p.tx*T+16-v.x,p.ty*T+16-v.y);if(d<bd){bd=d;b=p}}
-    if(b){v.chase=1;v.target={x:b.tx*T+16,y:b.ty*T+30};stop=12;if(bd<44){v.w+=s;if(v.w>4/((1+.25*v.wk)*this.wmul()*(1+.12*(v.lv.farmer||0)))){v.w=0;this.useP(b,v)}}}else if(v.chase){v.chase=0;v.target=null;v.timer=0}}
+   else if(j=='cook'){const k=this.nearBld(v,'kitchen');if(k){const sp=this.spotNear(k),food=this.s.wheat>=3||this.s.fish>=1;v.chase=1;v.target=sp;stop=12;
+    if(Math.hypot(sp.x-v.x,sp.y-v.y)<40){if(food){v.st='cooking';v.w+=s;if(v.w>5/((1+.25*v.wk)*this.wmul()*(1+.12*(v.lv.cook||0)))){v.w=0;if(this.s.fish>=1){this.s.fish--;this.s.meal++}else{this.s.wheat-=3;this.s.meal+=2}this.fl(v.x,v.y-30,'+meal');this.addXp(v,2);this.hud()}}else v.st='waiting for ingredients'}else v.st='walking to kitchen'}
+   else{v.st='needs a Kitchen';if(v.chase){v.chase=0;v.target=null;v.timer=0}}}
+   else if(j=='farmer'){let b=null,bd=1e9,any=null,ad=1e9;const seed=this.s.wheat>=1||this.s.fiber>=2;for(const p of this.plots.values()){const d=Math.hypot(p.tx*T+16-v.x,p.ty*T+16-v.y);if(d<ad){ad=d;any=p}if((p.st==3||(p.st==0&&seed))&&d<bd){bd=d;b=p}}
+    if(b){v.chase=1;v.target={x:b.tx*T+16,y:b.ty*T+30};stop=12;v.st='heading to field';if(bd<44){v.st='working';v.w+=s;if(v.w>4/((1+.25*v.wk)*this.wmul()*(1+.12*(v.lv.farmer||0)))){v.w=0;this.useP(b,v)}}}
+    else if(any){v.chase=1;v.target={x:any.tx*T+16,y:any.ty*T+34};stop=70;v.st=seed?'waiting for crops':'needs seeds (1 wheat or 2 fiber)'}
+    else{v.st='build crop plots';if(v.chase){v.chase=0;v.target=null;v.timer=0}}}
    else if(j=='guard'){let e=null,bd=300;if(this.tl.sword>=1)for(const q of this.en){const d=Math.hypot(q.x-v.x,q.y-v.y);if(d<bd){bd=d;e=q}}
     if(e){v.chase=1;v.target={x:e.x,y:e.y};stop=22;v.cdAtk-=s;if(bd<34&&v.cdAtk<=0){v.cdAtk=1;this.dmgEn(e,2+this.tl.sword*1.5*(1+.1*(v.lv.guard||0)));this.addXp(v,2)}}else if(v.chase){v.chase=0;v.target=null;v.timer=0}}
    else if(j=='builder'){let b=null,bd=1e9;for(const o of this.bl)if(!o.done){const d=Math.hypot((o.tx+o.w/2)*T-v.x,(o.ty+o.h/2)*T-v.y);if(d<bd){bd=d;b=o}}
     if(b){v.target={x:(b.tx+b.w/2)*T,y:(b.ty+b.h)*T+20};stop=14;if(bd<90){b.left-=s*1.5*(1+.25*v.wk)*this.wmul()*(1+.12*(v.lv.builder||0));v.bx=(v.bx||0)+s;if(v.bx>4){v.bx=0;this.addXp(v,2)}}}}
-   if((j=='idle'||(['farmer','guard','fisher','cook'].includes(j)&&!v.chase)||(JT[j]&&!v.res))&&v.timer<=0){const d=this.door(v.home);for(let i=0;i<10;i++){const a=R()*6.283,r=20+R()*110,x=d.x+Math.cos(a)*r,y=d.y+Math.sin(a)*r;if(this.canStand(x,y,7)){v.target={x,y};break}}v.timer=2+R()*3}}
+   if((j=='idle'||((['farmer','guard','fisher','cook'].includes(j)||STN[j])&&!v.chase)||(JT[j]&&!v.res))&&v.timer<=0){const d=this.door(v.home);for(let i=0;i<10;i++){const a=R()*6.283,r=20+R()*110,x=d.x+Math.cos(a)*r,y=d.y+Math.sin(a)*r;if(this.canStand(x,y,7)){v.target={x,y};break}}v.timer=2+R()*3}}
   let mv=0;if(v.target){const d=Math.hypot(v.target.x-v.x,v.target.y-v.y);if(d>stop)mv=this.walk(v,s,30*(1+.15*v.spd)*this.bm.spd,stop)}
   v.sp.setTexture(v.k+(mv?1+(Math.floor(time/220+v.x)%2):0)).setPosition(v.x,v.y).setDepth(v.y);
   const g=v.g;g.clear();g.fillStyle(0x3a2410).fillRect(v.x-13,v.y-48,26,5);g.fillStyle(v.morale>50?0x7ae582:v.morale>20?0xffd166:0xef476f).fillRect(v.x-12,v.y-47,24*v.morale/100,3);g.setDepth(99996);
